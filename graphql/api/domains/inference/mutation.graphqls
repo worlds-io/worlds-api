@@ -1,0 +1,10 @@
+extend type Mutation {
+    """
+    Runs the data source's on-demand detectors on one live frame and returns what they detect.
+    The detections are also stored, so they can be queried later by detection ID or track ID.
+    """
+    detectScene(
+        """Arguments to detect what a data source sees."""
+        scene: DetectSceneInput!
+    ): DetectSceneResponse
+}
