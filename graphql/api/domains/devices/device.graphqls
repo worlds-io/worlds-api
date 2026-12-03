@@ -30,6 +30,16 @@ type Device {
     pointOfInterest: PointOfInterest
     """Timestamp at which this device last received a heartbeat update.  Can be used to confirm the device is still active."""
     lastHeartbeat: DateTimeOffset
+    """
+    When the device was created or last turned off or on, whichever is later. Null for an older device that has not
+    been turned off or on since Worlds began recording these changes.
+    """
+    enabledChangedAt: DateTimeOffset @experimental(reason: "Site health is in development; the shape may change.")
+    """
+    Who created the device or last turned it off or on: the API token's name when an API token was used, otherwise
+    the user's email address, or `System` for a change made by Worlds. Null if it is not known.
+    """
+    enabledChangedBy: String @experimental(reason: "Site health is in development; the shape may change.")
 }
 
 """A message containing a `Device` from a `devices` subscription."""

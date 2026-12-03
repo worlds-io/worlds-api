@@ -27,11 +27,13 @@ public class Device implements java.io.Serializable {
     private java.util.List<DeviceCalibration> calibrations;
     private PointOfInterest pointOfInterest;
     private java.time.OffsetDateTime lastHeartbeat;
+    private java.time.OffsetDateTime enabledChangedAt;
+    private String enabledChangedBy;
 
     public Device() {
     }
 
-    public Device(String id, String uuid, String externalId, String name, boolean enabled, String address, Double frameRate, GeoJSONPoint position, DataSource dataSource, Site site, String transcoderId, java.util.List<DeviceCalibration> calibrations, PointOfInterest pointOfInterest, java.time.OffsetDateTime lastHeartbeat) {
+    public Device(String id, String uuid, String externalId, String name, boolean enabled, String address, Double frameRate, GeoJSONPoint position, DataSource dataSource, Site site, String transcoderId, java.util.List<DeviceCalibration> calibrations, PointOfInterest pointOfInterest, java.time.OffsetDateTime lastHeartbeat, java.time.OffsetDateTime enabledChangedAt, String enabledChangedBy) {
         this.id = id;
         this.uuid = uuid;
         this.externalId = externalId;
@@ -46,6 +48,8 @@ public class Device implements java.io.Serializable {
         this.calibrations = calibrations;
         this.pointOfInterest = pointOfInterest;
         this.lastHeartbeat = lastHeartbeat;
+        this.enabledChangedAt = enabledChangedAt;
+        this.enabledChangedBy = enabledChangedBy;
     }
 
     /**
@@ -230,6 +234,36 @@ public class Device implements java.io.Serializable {
         this.lastHeartbeat = lastHeartbeat;
     }
 
+    /**
+     * When the device was created or last turned off or on, whichever is later. Null for an older device that has not
+been turned off or on since Worlds began recording these changes.
+     */
+    public java.time.OffsetDateTime getEnabledChangedAt() {
+        return enabledChangedAt;
+    }
+    /**
+     * When the device was created or last turned off or on, whichever is later. Null for an older device that has not
+been turned off or on since Worlds began recording these changes.
+     */
+    public void setEnabledChangedAt(java.time.OffsetDateTime enabledChangedAt) {
+        this.enabledChangedAt = enabledChangedAt;
+    }
+
+    /**
+     * Who created the device or last turned it off or on: the API token's name when an API token was used, otherwise
+the user's email address, or `System` for a change made by Worlds. Null if it is not known.
+     */
+    public String getEnabledChangedBy() {
+        return enabledChangedBy;
+    }
+    /**
+     * Who created the device or last turned it off or on: the API token's name when an API token was used, otherwise
+the user's email address, or `System` for a change made by Worlds. Null if it is not known.
+     */
+    public void setEnabledChangedBy(String enabledChangedBy) {
+        this.enabledChangedBy = enabledChangedBy;
+    }
+
     @Override
     public boolean equals(Object obj) {
         if (this == obj) {
@@ -252,12 +286,14 @@ public class Device implements java.io.Serializable {
             && Objects.equals(transcoderId, that.transcoderId)
             && Objects.equals(calibrations, that.calibrations)
             && Objects.equals(pointOfInterest, that.pointOfInterest)
-            && Objects.equals(lastHeartbeat, that.lastHeartbeat);
+            && Objects.equals(lastHeartbeat, that.lastHeartbeat)
+            && Objects.equals(enabledChangedAt, that.enabledChangedAt)
+            && Objects.equals(enabledChangedBy, that.enabledChangedBy);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(id, uuid, externalId, name, enabled, address, frameRate, position, dataSource, site, transcoderId, calibrations, pointOfInterest, lastHeartbeat);
+        return Objects.hash(id, uuid, externalId, name, enabled, address, frameRate, position, dataSource, site, transcoderId, calibrations, pointOfInterest, lastHeartbeat, enabledChangedAt, enabledChangedBy);
     }
 
 
@@ -281,6 +317,8 @@ public class Device implements java.io.Serializable {
         private java.util.List<DeviceCalibration> calibrations;
         private PointOfInterest pointOfInterest;
         private java.time.OffsetDateTime lastHeartbeat;
+        private java.time.OffsetDateTime enabledChangedAt;
+        private String enabledChangedBy;
 
         public Builder() {
         }
@@ -397,9 +435,27 @@ public class Device implements java.io.Serializable {
             return this;
         }
 
+        /**
+         * When the device was created or last turned off or on, whichever is later. Null for an older device that has not
+been turned off or on since Worlds began recording these changes.
+         */
+        public Builder setEnabledChangedAt(java.time.OffsetDateTime enabledChangedAt) {
+            this.enabledChangedAt = enabledChangedAt;
+            return this;
+        }
+
+        /**
+         * Who created the device or last turned it off or on: the API token's name when an API token was used, otherwise
+the user's email address, or `System` for a change made by Worlds. Null if it is not known.
+         */
+        public Builder setEnabledChangedBy(String enabledChangedBy) {
+            this.enabledChangedBy = enabledChangedBy;
+            return this;
+        }
+
 
         public Device build() {
-            return new Device(id, uuid, externalId, name, enabled, address, frameRate, position, dataSource, site, transcoderId, calibrations, pointOfInterest, lastHeartbeat);
+            return new Device(id, uuid, externalId, name, enabled, address, frameRate, position, dataSource, site, transcoderId, calibrations, pointOfInterest, lastHeartbeat, enabledChangedAt, enabledChangedBy);
         }
 
     }
