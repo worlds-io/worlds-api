@@ -1,0 +1,39 @@
+"""
+FilterDetectorInput filters detectors based on criteria described below.
+Only one field should be provided per Filter object unless using an operator (`and` `or` `not`) as specified below.
+"""
+input FilterDetectorInput @experimental(reason: "Site health is in development; the shape may change.") {
+    """
+    If provided, specifies filters that work against the detector's unique id.
+    """
+    id: FilterIDInput
+    """
+    If provided, specifies filters that work against the detector's name.
+    """
+    name: FilterStringInput
+    """
+    If provided, specifies filters that work against whether the detector is turned on.
+    """
+    enabled: FilterBooleanInput
+    """
+    If provided, specifies filters that work against the devices the detector runs on. A detector
+    matches if any of its devices match.
+    """
+    device: FilterDeviceInput
+    """
+    If provided, specifies filters that work against the detector's own health.
+    """
+    health: FilterHealthInput
+    """
+    If provided, a detector must pass all filters in this list to match the current filter.
+    """
+    and: [FilterDetectorInput!]
+    """
+    If provided, a detector must pass at least one of the filters in this list to match the current filter.
+    """
+    or: [FilterDetectorInput!]
+    """
+    If provided, a detector may not match this filter to match the current filter.
+    """
+    not: FilterDetectorInput
+}

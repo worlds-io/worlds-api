@@ -12,6 +12,7 @@ public class FilterSiteInput implements java.io.Serializable {
 
     private org.springframework.graphql.data.ArgumentValue<FilterIDInput> id = org.springframework.graphql.data.ArgumentValue.omitted();
     private org.springframework.graphql.data.ArgumentValue<FilterStringInput> name = org.springframework.graphql.data.ArgumentValue.omitted();
+    private org.springframework.graphql.data.ArgumentValue<FilterHealthInput> health = org.springframework.graphql.data.ArgumentValue.omitted();
     private java.util.List<FilterSiteInput> and;
     private java.util.List<FilterSiteInput> or;
     private org.springframework.graphql.data.ArgumentValue<FilterSiteInput> not = org.springframework.graphql.data.ArgumentValue.omitted();
@@ -19,9 +20,10 @@ public class FilterSiteInput implements java.io.Serializable {
     public FilterSiteInput() {
     }
 
-    public FilterSiteInput(org.springframework.graphql.data.ArgumentValue<FilterIDInput> id, org.springframework.graphql.data.ArgumentValue<FilterStringInput> name, java.util.List<FilterSiteInput> and, java.util.List<FilterSiteInput> or, org.springframework.graphql.data.ArgumentValue<FilterSiteInput> not) {
+    public FilterSiteInput(org.springframework.graphql.data.ArgumentValue<FilterIDInput> id, org.springframework.graphql.data.ArgumentValue<FilterStringInput> name, org.springframework.graphql.data.ArgumentValue<FilterHealthInput> health, java.util.List<FilterSiteInput> and, java.util.List<FilterSiteInput> or, org.springframework.graphql.data.ArgumentValue<FilterSiteInput> not) {
         this.id = id;
         this.name = name;
+        this.health = health;
         this.and = and;
         this.or = or;
         this.not = not;
@@ -39,6 +41,13 @@ public class FilterSiteInput implements java.io.Serializable {
     }
     public void setName(org.springframework.graphql.data.ArgumentValue<FilterStringInput> name) {
         this.name = name;
+    }
+
+    public org.springframework.graphql.data.ArgumentValue<FilterHealthInput> getHealth() {
+        return health;
+    }
+    public void setHealth(org.springframework.graphql.data.ArgumentValue<FilterHealthInput> health) {
+        this.health = health;
     }
 
     public java.util.List<FilterSiteInput> getAnd() {
@@ -73,6 +82,7 @@ public class FilterSiteInput implements java.io.Serializable {
         final FilterSiteInput that = (FilterSiteInput) obj;
         return Objects.equals(id, that.id)
             && Objects.equals(name, that.name)
+            && Objects.equals(health, that.health)
             && Objects.equals(and, that.and)
             && Objects.equals(or, that.or)
             && Objects.equals(not, that.not);
@@ -80,7 +90,7 @@ public class FilterSiteInput implements java.io.Serializable {
 
     @Override
     public int hashCode() {
-        return Objects.hash(id, name, and, or, not);
+        return Objects.hash(id, name, health, and, or, not);
     }
 
 
@@ -92,6 +102,7 @@ public class FilterSiteInput implements java.io.Serializable {
 
         private org.springframework.graphql.data.ArgumentValue<FilterIDInput> id = org.springframework.graphql.data.ArgumentValue.omitted();
         private org.springframework.graphql.data.ArgumentValue<FilterStringInput> name = org.springframework.graphql.data.ArgumentValue.omitted();
+        private org.springframework.graphql.data.ArgumentValue<FilterHealthInput> health = org.springframework.graphql.data.ArgumentValue.omitted();
         private java.util.List<FilterSiteInput> and;
         private java.util.List<FilterSiteInput> or;
         private org.springframework.graphql.data.ArgumentValue<FilterSiteInput> not = org.springframework.graphql.data.ArgumentValue.omitted();
@@ -106,6 +117,11 @@ public class FilterSiteInput implements java.io.Serializable {
 
         public Builder setName(org.springframework.graphql.data.ArgumentValue<FilterStringInput> name) {
             this.name = name;
+            return this;
+        }
+
+        public Builder setHealth(org.springframework.graphql.data.ArgumentValue<FilterHealthInput> health) {
+            this.health = health;
             return this;
         }
 
@@ -126,7 +142,7 @@ public class FilterSiteInput implements java.io.Serializable {
 
 
         public FilterSiteInput build() {
-            return new FilterSiteInput(id, name, and, or, not);
+            return new FilterSiteInput(id, name, health, and, or, not);
         }
 
     }

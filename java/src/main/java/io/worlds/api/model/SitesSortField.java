@@ -12,7 +12,16 @@ public enum SitesSortField {
     /**
      * Sort the resulting list by the `sites`'s name.
      */
-    NAME("NAME");
+    NAME("NAME"),
+    /**
+     * Sort the resulting list by when the site was created.
+     */
+    CREATED_AT("CREATED_AT"),
+    /**
+     * Sort the resulting list by when the site's current health status began. Site health is in
+development; this value may change.
+     */
+    HEALTH_SINCE("HEALTH_SINCE");
 
     private final String graphqlName;
 
