@@ -36,8 +36,8 @@ type Device {
     """
     enabledChangedAt: DateTimeOffset @experimental(reason: "Site health is in development; the shape may change.")
     """
-    Who created the device or last turned it off or on: the API token's name when an API token was used, otherwise
-    the user's email address, or `System` for a change made by Worlds. Null if it is not known.
+    Who created the device or last turned it off or on: the user's email address, the company API token's name when
+    one was used, or `System` for a change made by Worlds. Null if it is not known.
     """
     enabledChangedBy: String @experimental(reason: "Site health is in development; the shape may change.")
 }

@@ -250,15 +250,15 @@ been turned off or on since Worlds began recording these changes.
     }
 
     /**
-     * Who created the device or last turned it off or on: the API token's name when an API token was used, otherwise
-the user's email address, or `System` for a change made by Worlds. Null if it is not known.
+     * Who created the device or last turned it off or on: the user's email address, the company API token's name when
+one was used, or `System` for a change made by Worlds. Null if it is not known.
      */
     public String getEnabledChangedBy() {
         return enabledChangedBy;
     }
     /**
-     * Who created the device or last turned it off or on: the API token's name when an API token was used, otherwise
-the user's email address, or `System` for a change made by Worlds. Null if it is not known.
+     * Who created the device or last turned it off or on: the user's email address, the company API token's name when
+one was used, or `System` for a change made by Worlds. Null if it is not known.
      */
     public void setEnabledChangedBy(String enabledChangedBy) {
         this.enabledChangedBy = enabledChangedBy;
@@ -445,8 +445,8 @@ been turned off or on since Worlds began recording these changes.
         }
 
         /**
-         * Who created the device or last turned it off or on: the API token's name when an API token was used, otherwise
-the user's email address, or `System` for a change made by Worlds. Null if it is not known.
+         * Who created the device or last turned it off or on: the user's email address, the company API token's name when
+one was used, or `System` for a change made by Worlds. Null if it is not known.
          */
         public Builder setEnabledChangedBy(String enabledChangedBy) {
             this.enabledChangedBy = enabledChangedBy;
