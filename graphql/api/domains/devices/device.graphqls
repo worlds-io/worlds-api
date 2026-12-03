@@ -30,6 +30,8 @@ type Device {
     pointOfInterest: PointOfInterest
     """Timestamp at which this device last received a heartbeat update.  Can be used to confirm the device is still active."""
     lastHeartbeat: DateTimeOffset
+    """The device's health. Null while site health is not enabled for the caller."""
+    health: Health @experimental(reason: "Site health is in development; the shape may change.")
 }
 
 """A message containing a `Device` from a `devices` subscription."""

@@ -1,0 +1,102 @@
+"""
+The health of a site or one of its components, as last judged by the status checker.
+
+The checker judges every component on a fixed interval from the signals it already reports, such as
+heartbeats and check-ins. Every component uses this same type and the same statuses, so any two
+callers asking about the same component get the same answer.
+"""
+type Health @experimental(reason: "Site health is in development; the shape may change.") {
+    """The current status."""
+    status: HealthStatus!
+    """Why the component has this status. Null when `status` is `HEALTHY`."""
+    reason: HealthReason
+    """When the component entered its current `status`."""
+    since: DateTimeOffset!
+    """
+    When the status checker last ran. If this is more than a minute old, status checking is delayed
+    and `status` may be out of date.
+    """
+    checkedAt: DateTimeOffset!
+}
+
+"""The status of a site or one of its components."""
+enum HealthStatus @experimental(reason: "Site health is in development; the shape may change.") {
+    """Online and checking in."""
+    HEALTHY
+    """
+    Only used for sites: some of the site's components are down.
+    """
+    DEGRADED
+    """Not working: it has stopped checking in, or everything at the site has."""
+    DOWN
+    """Has not reported yet, such as a newly added component."""
+    PENDING
+    """Turned off on purpose, by a person or an automation. Never a problem, and left out of a site's status."""
+    DISABLED
+}
+
+"""Why a site or component has its status."""
+type HealthReason @experimental(reason: "Site health is in development; the shape may change.") {
+    """A stable code for the rule that set the status. Use this, not `message`, in automations."""
+    code: HealthReasonCode!
+    """A short description of the problem and one step to take, written for customers."""
+    message: String!
+    """The last time the component checked in, when the rule judged a check-in."""
+    lastSeen: DateTimeOffset
+    """
+    The upstream component this status is caused by, when another component's failure explains it.
+    For example, a device behind a down edge is caused by that edge.
+    """
+    cause: HealthComponentRef
+    """Who turned the component off, when `code` is `TURNED_OFF` and it is known."""
+    disabledBy: String
+}
+
+"""The rule that set a site's or component's status."""
+enum HealthReasonCode @experimental(reason: "Site health is in development; the shape may change.") {
+    """The component has not checked in within the staleness window."""
+    NO_CHECK_IN
+    """The component has never checked in."""
+    NEVER_REPORTED
+    """The component was turned off on purpose."""
+    TURNED_OFF
+    """The component is down because the upstream component in `cause` is down."""
+    CAUSED_BY_UPSTREAM
+    """The site has a down edge or transcoder, or more of its enabled devices down than the threshold allows."""
+    SITE_COMPONENTS_DOWN
+    """Every enabled device at the site is down."""
+    SITE_ALL_DEVICES_DOWN
+    """The site has reported before, and every device at it is turned off."""
+    SITE_ALL_DEVICES_OFF
+    """Nothing at the site has reported yet."""
+    SITE_NOTHING_REPORTED
+    """The site has no enabled devices and has never reported."""
+    SITE_NO_ENABLED_DEVICES
+}
+
+"""
+A reference to a site or component. It is returned even when the caller cannot read the component
+itself, such as an edge shared with a site the caller does not hold, so only its name is given.
+"""
+type HealthComponentRef @experimental(reason: "Site health is in development; the shape may change.") {
+    """The kind of component."""
+    type: HealthComponentType!
+    """The component's unique identifier."""
+    id: ID!
+    """The component's name."""
+    name: String!
+}
+
+"""The kinds of component that have health."""
+enum HealthComponentType @experimental(reason: "Site health is in development; the shape may change.") {
+    """A `Site`."""
+    SITE
+    """An edge: a Worlds installation at a site."""
+    EDGE
+    """A transcoder: on an edge or in the cloud, it ingests devices' video."""
+    TRANSCODER
+    """A `Device`: a camera."""
+    DEVICE
+    """A detector: a model running on one or more devices."""
+    DETECTOR
+}

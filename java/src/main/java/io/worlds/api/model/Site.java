@@ -25,11 +25,12 @@ public class Site implements java.io.Serializable, UnifiedSearchNameResponseEnti
     private java.util.List<Geofence> geofences;
     @jakarta.validation.constraints.NotNull
     private java.util.List<SiteFacility> facilities;
+    private Health health;
 
     public Site() {
     }
 
-    public Site(String id, String name, String timezone, GeoJSONPoint position, GeoJSONMultiPolygon polygon, java.util.List<Device> devices, java.util.List<PointOfInterest> pointsOfInterest, java.util.List<Geofence> geofences, java.util.List<SiteFacility> facilities) {
+    public Site(String id, String name, String timezone, GeoJSONPoint position, GeoJSONMultiPolygon polygon, java.util.List<Device> devices, java.util.List<PointOfInterest> pointsOfInterest, java.util.List<Geofence> geofences, java.util.List<SiteFacility> facilities, Health health) {
         this.id = id;
         this.name = name;
         this.timezone = timezone;
@@ -39,6 +40,7 @@ public class Site implements java.io.Serializable, UnifiedSearchNameResponseEnti
         this.pointsOfInterest = pointsOfInterest;
         this.geofences = geofences;
         this.facilities = facilities;
+        this.health = health;
     }
 
     /**
@@ -158,6 +160,19 @@ public class Site implements java.io.Serializable, UnifiedSearchNameResponseEnti
         this.facilities = facilities;
     }
 
+    /**
+     * The site's health, rolled up from its components. Null while site health is not enabled for the caller.
+     */
+    public Health getHealth() {
+        return health;
+    }
+    /**
+     * The site's health, rolled up from its components. Null while site health is not enabled for the caller.
+     */
+    public void setHealth(Health health) {
+        this.health = health;
+    }
+
     @Override
     public boolean equals(Object obj) {
         if (this == obj) {
@@ -175,12 +190,13 @@ public class Site implements java.io.Serializable, UnifiedSearchNameResponseEnti
             && Objects.equals(devices, that.devices)
             && Objects.equals(pointsOfInterest, that.pointsOfInterest)
             && Objects.equals(geofences, that.geofences)
-            && Objects.equals(facilities, that.facilities);
+            && Objects.equals(facilities, that.facilities)
+            && Objects.equals(health, that.health);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(id, name, timezone, position, polygon, devices, pointsOfInterest, geofences, facilities);
+        return Objects.hash(id, name, timezone, position, polygon, devices, pointsOfInterest, geofences, facilities, health);
     }
 
 
@@ -199,6 +215,7 @@ public class Site implements java.io.Serializable, UnifiedSearchNameResponseEnti
         private java.util.List<PointOfInterest> pointsOfInterest;
         private java.util.List<Geofence> geofences;
         private java.util.List<SiteFacility> facilities;
+        private Health health;
 
         public Builder() {
         }
@@ -275,9 +292,17 @@ public class Site implements java.io.Serializable, UnifiedSearchNameResponseEnti
             return this;
         }
 
+        /**
+         * The site's health, rolled up from its components. Null while site health is not enabled for the caller.
+         */
+        public Builder setHealth(Health health) {
+            this.health = health;
+            return this;
+        }
+
 
         public Site build() {
-            return new Site(id, name, timezone, position, polygon, devices, pointsOfInterest, geofences, facilities);
+            return new Site(id, name, timezone, position, polygon, devices, pointsOfInterest, geofences, facilities, health);
         }
 
     }
