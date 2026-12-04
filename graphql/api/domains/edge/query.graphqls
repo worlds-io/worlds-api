@@ -1,0 +1,49 @@
+"""
+Indicates the field used for sorting an `edges` query.
+"""
+enum EdgesSortField @experimental(reason: "Site health is in development; the shape may change.") {
+    """
+    Sort the resulting list by the edge's unique identifier.
+    """
+    ID
+    """
+    Sort the resulting list by the edge's name.
+    """
+    NAME
+    """
+    Sort the resulting list by when the edge's current health status began.
+    """
+    HEALTH_SINCE
+}
+
+"""
+EdgesSort allows for sorting an `edges` query by field and direction.
+"""
+input EdgesSort @experimental(reason: "Site health is in development; the shape may change.") {
+    """
+    Any sortable field available to the `EdgesSort`. See the link to the type below
+    for more details.
+    """
+    field: EdgesSortField!
+    """Sort direction. See the link to the type below for more details."""
+    direction: SortDirection!
+}
+
+extend type Query {
+    """Look up an edge by its unique identifier."""
+    edge(
+        """The edge's unique identifier."""
+        id: ID!
+    ): Edge @experimental(reason: "Site health is in development; the shape may change.")
+    """Find edges based on a set of filters."""
+    edges(
+        """Filter edges by id, name, site and/or health."""
+        filter: FilterEdgeInput
+        """Returns the first _n_ elements from the list."""
+        first: Int! = 20
+        """Returns the elements in the list that come after the specified cursor."""
+        after: String
+        """The field and direction by which to sort the results"""
+        sort: [EdgesSort!]! = [{field: NAME, direction: ASC}, {field: ID, direction: ASC}]
+    ): EdgeConnection @experimental(reason: "Site health is in development; the shape may change.")
+}

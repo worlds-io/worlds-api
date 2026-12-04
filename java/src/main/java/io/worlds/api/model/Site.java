@@ -25,11 +25,17 @@ public class Site implements java.io.Serializable, UnifiedSearchNameResponseEnti
     private java.util.List<Geofence> geofences;
     @jakarta.validation.constraints.NotNull
     private java.util.List<SiteFacility> facilities;
+    @jakarta.validation.constraints.NotNull
+    private java.util.List<Edge> edges;
+    @jakarta.validation.constraints.NotNull
+    private java.util.List<Transcoder> transcoders;
+    private Health health;
+    private SiteHealthSummary healthSummary;
 
     public Site() {
     }
 
-    public Site(String id, String name, String timezone, GeoJSONPoint position, GeoJSONMultiPolygon polygon, java.util.List<Device> devices, java.util.List<PointOfInterest> pointsOfInterest, java.util.List<Geofence> geofences, java.util.List<SiteFacility> facilities) {
+    public Site(String id, String name, String timezone, GeoJSONPoint position, GeoJSONMultiPolygon polygon, java.util.List<Device> devices, java.util.List<PointOfInterest> pointsOfInterest, java.util.List<Geofence> geofences, java.util.List<SiteFacility> facilities, java.util.List<Edge> edges, java.util.List<Transcoder> transcoders, Health health, SiteHealthSummary healthSummary) {
         this.id = id;
         this.name = name;
         this.timezone = timezone;
@@ -39,6 +45,10 @@ public class Site implements java.io.Serializable, UnifiedSearchNameResponseEnti
         this.pointsOfInterest = pointsOfInterest;
         this.geofences = geofences;
         this.facilities = facilities;
+        this.edges = edges;
+        this.transcoders = transcoders;
+        this.health = health;
+        this.healthSummary = healthSummary;
     }
 
     /**
@@ -158,6 +168,60 @@ public class Site implements java.io.Serializable, UnifiedSearchNameResponseEnti
         this.facilities = facilities;
     }
 
+    /**
+     * The edges that serve this site. Empty for a site whose devices use cloud transcoders.
+     */
+    public java.util.List<Edge> getEdges() {
+        return edges;
+    }
+    /**
+     * The edges that serve this site. Empty for a site whose devices use cloud transcoders.
+     */
+    public void setEdges(java.util.List<Edge> edges) {
+        this.edges = edges;
+    }
+
+    /**
+     * The transcoders that serve this site's devices, on its edges or in the cloud.
+     */
+    public java.util.List<Transcoder> getTranscoders() {
+        return transcoders;
+    }
+    /**
+     * The transcoders that serve this site's devices, on its edges or in the cloud.
+     */
+    public void setTranscoders(java.util.List<Transcoder> transcoders) {
+        this.transcoders = transcoders;
+    }
+
+    /**
+     * The site's health, rolled up from its components. Null while site health is not enabled for the caller.
+     */
+    public Health getHealth() {
+        return health;
+    }
+    /**
+     * The site's health, rolled up from its components. Null while site health is not enabled for the caller.
+     */
+    public void setHealth(Health health) {
+        this.health = health;
+    }
+
+    /**
+     * What is wrong at the site and counts of its components by status. Null while site health is not
+enabled for the caller.
+     */
+    public SiteHealthSummary getHealthSummary() {
+        return healthSummary;
+    }
+    /**
+     * What is wrong at the site and counts of its components by status. Null while site health is not
+enabled for the caller.
+     */
+    public void setHealthSummary(SiteHealthSummary healthSummary) {
+        this.healthSummary = healthSummary;
+    }
+
     @Override
     public boolean equals(Object obj) {
         if (this == obj) {
@@ -175,12 +239,16 @@ public class Site implements java.io.Serializable, UnifiedSearchNameResponseEnti
             && Objects.equals(devices, that.devices)
             && Objects.equals(pointsOfInterest, that.pointsOfInterest)
             && Objects.equals(geofences, that.geofences)
-            && Objects.equals(facilities, that.facilities);
+            && Objects.equals(facilities, that.facilities)
+            && Objects.equals(edges, that.edges)
+            && Objects.equals(transcoders, that.transcoders)
+            && Objects.equals(health, that.health)
+            && Objects.equals(healthSummary, that.healthSummary);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(id, name, timezone, position, polygon, devices, pointsOfInterest, geofences, facilities);
+        return Objects.hash(id, name, timezone, position, polygon, devices, pointsOfInterest, geofences, facilities, edges, transcoders, health, healthSummary);
     }
 
 
@@ -199,6 +267,10 @@ public class Site implements java.io.Serializable, UnifiedSearchNameResponseEnti
         private java.util.List<PointOfInterest> pointsOfInterest;
         private java.util.List<Geofence> geofences;
         private java.util.List<SiteFacility> facilities;
+        private java.util.List<Edge> edges;
+        private java.util.List<Transcoder> transcoders;
+        private Health health;
+        private SiteHealthSummary healthSummary;
 
         public Builder() {
         }
@@ -275,9 +347,42 @@ public class Site implements java.io.Serializable, UnifiedSearchNameResponseEnti
             return this;
         }
 
+        /**
+         * The edges that serve this site. Empty for a site whose devices use cloud transcoders.
+         */
+        public Builder setEdges(java.util.List<Edge> edges) {
+            this.edges = edges;
+            return this;
+        }
+
+        /**
+         * The transcoders that serve this site's devices, on its edges or in the cloud.
+         */
+        public Builder setTranscoders(java.util.List<Transcoder> transcoders) {
+            this.transcoders = transcoders;
+            return this;
+        }
+
+        /**
+         * The site's health, rolled up from its components. Null while site health is not enabled for the caller.
+         */
+        public Builder setHealth(Health health) {
+            this.health = health;
+            return this;
+        }
+
+        /**
+         * What is wrong at the site and counts of its components by status. Null while site health is not
+enabled for the caller.
+         */
+        public Builder setHealthSummary(SiteHealthSummary healthSummary) {
+            this.healthSummary = healthSummary;
+            return this;
+        }
+
 
         public Site build() {
-            return new Site(id, name, timezone, position, polygon, devices, pointsOfInterest, geofences, facilities);
+            return new Site(id, name, timezone, position, polygon, devices, pointsOfInterest, geofences, facilities, edges, transcoders, health, healthSummary);
         }
 
     }

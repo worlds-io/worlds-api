@@ -20,6 +20,19 @@ type Site {
     geofences: [Geofence!]!
     """The facilities that are associated with this site"""
     facilities: [SiteFacility!]!
+    """The edges that serve this site. Empty for a site whose devices use cloud transcoders."""
+    edges: [Edge!]! @experimental(reason: "Site health is in development; the shape may change.")
+    """The transcoders that serve this site's devices, on its edges or in the cloud."""
+    transcoders: [Transcoder!]! @experimental(reason: "Site health is in development; the shape may change.")
+    """
+    The site's health, rolled up from its components. Null while site health is not enabled for the caller.
+    """
+    health: Health @experimental(reason: "Site health is in development; the shape may change.")
+    """
+    What is wrong at the site and counts of its components by status. Null while site health is not
+    enabled for the caller.
+    """
+    healthSummary: SiteHealthSummary @experimental(reason: "Site health is in development; the shape may change.")
 }
 
 """
