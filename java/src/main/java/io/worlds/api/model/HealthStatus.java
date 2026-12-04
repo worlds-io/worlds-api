@@ -10,7 +10,7 @@ public enum HealthStatus {
      */
     HEALTHY("HEALTHY"),
     /**
-     * Only used for sites: some of the site's components are down.
+     * Some of its components are down.
      */
     DEGRADED("DEGRADED"),
     /**

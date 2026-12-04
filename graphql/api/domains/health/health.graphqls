@@ -23,9 +23,7 @@ type Health @experimental(reason: "Site health is in development; the shape may 
 enum HealthStatus @experimental(reason: "Site health is in development; the shape may change.") {
     """Online and checking in."""
     HEALTHY
-    """
-    Only used for sites: some of the site's components are down.
-    """
+    """Some of its components are down."""
     DEGRADED
     """Not working: it has stopped checking in, or everything at the site has."""
     DOWN
