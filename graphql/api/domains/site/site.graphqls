@@ -20,6 +20,10 @@ type Site {
     geofences: [Geofence!]!
     """The facilities that are associated with this site"""
     facilities: [SiteFacility!]!
+    """
+    The site's health, rolled up from its components. Null while site health is not enabled for the caller.
+    """
+    health: Health @experimental(reason: "Site health is in development; the shape may change.")
 }
 
 """

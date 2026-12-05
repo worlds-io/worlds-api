@@ -27,11 +27,12 @@ public class Device implements java.io.Serializable {
     private java.util.List<DeviceCalibration> calibrations;
     private PointOfInterest pointOfInterest;
     private java.time.OffsetDateTime lastHeartbeat;
+    private Health health;
 
     public Device() {
     }
 
-    public Device(String id, String uuid, String externalId, String name, boolean enabled, String address, Double frameRate, GeoJSONPoint position, DataSource dataSource, Site site, String transcoderId, java.util.List<DeviceCalibration> calibrations, PointOfInterest pointOfInterest, java.time.OffsetDateTime lastHeartbeat) {
+    public Device(String id, String uuid, String externalId, String name, boolean enabled, String address, Double frameRate, GeoJSONPoint position, DataSource dataSource, Site site, String transcoderId, java.util.List<DeviceCalibration> calibrations, PointOfInterest pointOfInterest, java.time.OffsetDateTime lastHeartbeat, Health health) {
         this.id = id;
         this.uuid = uuid;
         this.externalId = externalId;
@@ -46,6 +47,7 @@ public class Device implements java.io.Serializable {
         this.calibrations = calibrations;
         this.pointOfInterest = pointOfInterest;
         this.lastHeartbeat = lastHeartbeat;
+        this.health = health;
     }
 
     /**
@@ -230,6 +232,19 @@ public class Device implements java.io.Serializable {
         this.lastHeartbeat = lastHeartbeat;
     }
 
+    /**
+     * The device's health. Null while site health is not enabled for the caller.
+     */
+    public Health getHealth() {
+        return health;
+    }
+    /**
+     * The device's health. Null while site health is not enabled for the caller.
+     */
+    public void setHealth(Health health) {
+        this.health = health;
+    }
+
     @Override
     public boolean equals(Object obj) {
         if (this == obj) {
@@ -252,12 +267,13 @@ public class Device implements java.io.Serializable {
             && Objects.equals(transcoderId, that.transcoderId)
             && Objects.equals(calibrations, that.calibrations)
             && Objects.equals(pointOfInterest, that.pointOfInterest)
-            && Objects.equals(lastHeartbeat, that.lastHeartbeat);
+            && Objects.equals(lastHeartbeat, that.lastHeartbeat)
+            && Objects.equals(health, that.health);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(id, uuid, externalId, name, enabled, address, frameRate, position, dataSource, site, transcoderId, calibrations, pointOfInterest, lastHeartbeat);
+        return Objects.hash(id, uuid, externalId, name, enabled, address, frameRate, position, dataSource, site, transcoderId, calibrations, pointOfInterest, lastHeartbeat, health);
     }
 
 
@@ -281,6 +297,7 @@ public class Device implements java.io.Serializable {
         private java.util.List<DeviceCalibration> calibrations;
         private PointOfInterest pointOfInterest;
         private java.time.OffsetDateTime lastHeartbeat;
+        private Health health;
 
         public Builder() {
         }
@@ -397,9 +414,17 @@ public class Device implements java.io.Serializable {
             return this;
         }
 
+        /**
+         * The device's health. Null while site health is not enabled for the caller.
+         */
+        public Builder setHealth(Health health) {
+            this.health = health;
+            return this;
+        }
+
 
         public Device build() {
-            return new Device(id, uuid, externalId, name, enabled, address, frameRate, position, dataSource, site, transcoderId, calibrations, pointOfInterest, lastHeartbeat);
+            return new Device(id, uuid, externalId, name, enabled, address, frameRate, position, dataSource, site, transcoderId, calibrations, pointOfInterest, lastHeartbeat, health);
         }
 
     }
