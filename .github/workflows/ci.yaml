@@ -14,6 +14,34 @@ on:
   workflow_dispatch:
 
 jobs:
+  # Runs the full Maven lifecycle through `verify` (compile, test-compile, test, package)
+  # for both modules. Needs no secrets, so it also runs on Dependabot PRs.
+  test:
+    name: Test
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Setup Java
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          java-version: 21
+          distribution: "temurin"
+          cache: maven
+
+      # Install the SDK into the local Maven repo: /java-client depends on it (test scope).
+      - name: Maven (/java) (install)
+        run: mvn --batch-mode --no-transfer-progress -Drevision=0.0.0-SNAPSHOT install
+        working-directory: java
+
+      - name: Maven (/java-client) (verify)
+        run: mvn --batch-mode --no-transfer-progress -Drevision=0.0.0-SNAPSHOT verify
+        working-directory: java-client
+
   build:
     name: Build
     runs-on: ubuntu-24.04
