@@ -10,6 +10,8 @@ extend type Subscription {
 
     A detector's health here is its own. Its health on one device, which follows a down device, is
     `DeviceDetector.health`.
+
+    Rejected with an error while site health is not enabled for the caller.
     """
     health(
         """
