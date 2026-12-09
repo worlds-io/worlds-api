@@ -44,13 +44,15 @@ public class HealthMessage implements java.io.Serializable {
     }
 
     /**
-     * The sites the component belongs to or serves, limited to the sites the caller can read.
+     * The sites the component belongs to or serves, limited to the sites the caller can read. For a site,
+its own id.
      */
     public java.util.List<String> getSiteIds() {
         return siteIds;
     }
     /**
-     * The sites the component belongs to or serves, limited to the sites the caller can read.
+     * The sites the component belongs to or serves, limited to the sites the caller can read. For a site,
+its own id.
      */
     public void setSiteIds(java.util.List<String> siteIds) {
         this.siteIds = siteIds;
@@ -149,7 +151,8 @@ matches again, which starts it again with `START`.
         }
 
         /**
-         * The sites the component belongs to or serves, limited to the sites the caller can read.
+         * The sites the component belongs to or serves, limited to the sites the caller can read. For a site,
+its own id.
          */
         public Builder setSiteIds(java.util.List<String> siteIds) {
             this.siteIds = siteIds;

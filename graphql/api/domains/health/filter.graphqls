@@ -68,7 +68,8 @@ Only one field should be provided per Filter object unless using an operator (`a
 """
 input FilterHealthMessageInput @experimental(reason: "Site health is in development; the shape may change.") {
     """
-    If provided, specifies filters that work against the `id` of the site or component.
+    If provided, specifies filters that work against the `id` of the site or component. IDs are unique
+    only within a component type, so pair this with `type`.
     """
     id: FilterIDInput
     """
@@ -77,7 +78,7 @@ input FilterHealthMessageInput @experimental(reason: "Site health is in developm
     type: FilterHealthComponentTypeInput
     """
     If provided, specifies filters that work against the sites a component belongs to or serves. A
-    component matches if any of its sites match.
+    component matches if any of its sites match, and a site matches against itself.
     """
     site: FilterSiteInput
     """
@@ -85,7 +86,8 @@ input FilterHealthMessageInput @experimental(reason: "Site health is in developm
     """
     health: FilterHealthInput
     """
-    If provided, specifies filters that work against the `state` of the `HealthMessage`.
+    If provided, specifies filters that work against the `state` of the `HealthMessage`. It filters which
+    messages are sent, not which components are watched.
     """
     state: FilterMessageStateInput
     """

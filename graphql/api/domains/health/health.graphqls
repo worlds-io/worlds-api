@@ -149,7 +149,10 @@ type HealthStatusCounts @experimental(reason: "Site health is in development; th
 type HealthMessage @experimental(reason: "Site health is in development; the shape may change.") {
     """The site or component."""
     component: HealthComponentRef!
-    """The sites the component belongs to or serves, limited to the sites the caller can read."""
+    """
+    The sites the component belongs to or serves, limited to the sites the caller can read. For a site,
+    its own id.
+    """
     siteIds: [ID!]!
     """
     The component's health. On an `END` message, the health it had while watched, since `END` closes
