@@ -17,6 +17,24 @@ input FilterHealthStatusInput @experimental(reason: "Site health is in developme
 }
 
 """
+`FilterHealthComponentTypeInput` allows for filtering based on a HealthComponentType. Only one field should be provided per filter object.
+"""
+input FilterHealthComponentTypeInput @experimental(reason: "Site health is in development; the shape may change.") {
+    """
+    If provided, the HealthComponentType must be equal to the value provided to match the filter.
+    """
+    eq: HealthComponentType
+    """
+    If provided, the HealthComponentType must not be equal to the value provided to match the filter.
+    """
+    ne: HealthComponentType
+    """
+    If provided, the HealthComponentType must be present in the list provided to match the filter.
+    """
+    in: [HealthComponentType!]
+}
+
+"""
 FilterHealthInput filters sites or components by their health. Rejected with an error while site health
 is not enabled for the caller.
 Only one field should be provided per Filter object unless using an operator (`and` `or` `not`) as specified below.
@@ -42,4 +60,40 @@ input FilterHealthInput @experimental(reason: "Site health is in development; th
     If provided, health may not match this filter to match the current filter.
     """
     not: FilterHealthInput
+}
+
+"""
+FilterHealthMessageInput selects the sites and components a `health` subscription watches.
+Only one field should be provided per Filter object unless using an operator (`and` `or` `not`) as specified below.
+"""
+input FilterHealthMessageInput @experimental(reason: "Site health is in development; the shape may change.") {
+    """
+    If provided, specifies filters that work against the kind of component.
+    """
+    type: FilterHealthComponentTypeInput
+    """
+    If provided, specifies filters that work against the sites a component belongs to or serves. A
+    component matches if any of its sites match.
+    """
+    site: FilterSiteInput
+    """
+    If provided, specifies filters that work against the component's health.
+    """
+    health: FilterHealthInput
+    """
+    If provided, specifies filters that work against the `state` of the `HealthMessage`.
+    """
+    state: FilterMessageStateInput
+    """
+    If provided, a message must pass all filters in this list to match the current filter.
+    """
+    and: [FilterHealthMessageInput!]
+    """
+    If provided, a message must pass at least one of the filters in this list to match the current filter.
+    """
+    or: [FilterHealthMessageInput!]
+    """
+    If provided, a message may not match this filter to match the current filter.
+    """
+    not: FilterHealthMessageInput
 }
