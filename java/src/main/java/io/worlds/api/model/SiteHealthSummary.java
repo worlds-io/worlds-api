@@ -33,14 +33,14 @@ public class SiteHealthSummary implements java.io.Serializable {
 
     /**
      * The site's problems as root causes, each counted once, worst first: down before degraded, then by
-devices affected. The first is the site's top problem.
+devices affected, then by component type and id. The first is the site's top problem.
      */
     public java.util.List<SiteHealthProblem> getProblems() {
         return problems;
     }
     /**
      * The site's problems as root causes, each counted once, worst first: down before degraded, then by
-devices affected. The first is the site's top problem.
+devices affected, then by component type and id. The first is the site's top problem.
      */
     public void setProblems(java.util.List<SiteHealthProblem> problems) {
         this.problems = problems;
@@ -137,7 +137,7 @@ devices affected. The first is the site's top problem.
 
         /**
          * The site's problems as root causes, each counted once, worst first: down before degraded, then by
-devices affected. The first is the site's top problem.
+devices affected, then by component type and id. The first is the site's top problem.
          */
         public Builder setProblems(java.util.List<SiteHealthProblem> problems) {
             this.problems = problems;

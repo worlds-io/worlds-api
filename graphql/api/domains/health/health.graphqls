@@ -103,7 +103,7 @@ enum HealthComponentType @experimental(reason: "Site health is in development; t
 type SiteHealthSummary @experimental(reason: "Site health is in development; the shape may change.") {
     """
     The site's problems as root causes, each counted once, worst first: down before degraded, then by
-    devices affected. The first is the site's top problem.
+    devices affected, then by component type and id. The first is the site's top problem.
     """
     problems: [SiteHealthProblem!]!
     """Counts of the site's devices by status."""
