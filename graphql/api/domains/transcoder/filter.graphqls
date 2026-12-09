@@ -1,0 +1,39 @@
+"""
+FilterTranscoderInput filters transcoders based on criteria described below.
+Only one field should be provided per Filter object unless using an operator (`and` `or` `not`) as specified below.
+"""
+input FilterTranscoderInput @experimental(reason: "Site health is in development; the shape may change.") {
+    """
+    If provided, specifies filters that work against the transcoder's unique id.
+    """
+    id: FilterIDInput
+    """
+    If provided, specifies filters that work against the transcoder's name.
+    """
+    name: FilterStringInput
+    """
+    If provided, specifies filters that work against the sites of the transcoder's devices. A transcoder
+    matches if any of its devices' sites match.
+    """
+    site: FilterSiteInput
+    """
+    If provided, specifies filters that work against the edge the transcoder runs on.
+    """
+    edge: FilterEdgeInput
+    """
+    If provided, specifies filters that work against the transcoder's health.
+    """
+    health: FilterHealthInput
+    """
+    If provided, a transcoder must pass all filters in this list to match the current filter.
+    """
+    and: [FilterTranscoderInput!]
+    """
+    If provided, a transcoder must pass at least one of the filters in this list to match the current filter.
+    """
+    or: [FilterTranscoderInput!]
+    """
+    If provided, a transcoder may not match this filter to match the current filter.
+    """
+    not: FilterTranscoderInput
+}

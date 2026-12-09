@@ -1,0 +1,16 @@
+"""
+A transcoder ingests the video of its devices. It runs either on an edge at a site or in the cloud, where
+one transcoder may serve devices at several sites.
+"""
+type Transcoder @experimental(reason: "Site health is in development; the shape may change.") {
+    """The unique identifier of the transcoder."""
+    id: ID!
+    """The name of the transcoder."""
+    name: String!
+    """The edge this transcoder runs on. Null for a cloud transcoder."""
+    edge: Edge
+    """The devices assigned to this transcoder, limited to the devices the caller can read."""
+    devices: [Device!]!
+    """The transcoder's health. Null while site health is not enabled for the caller."""
+    health: Health
+}

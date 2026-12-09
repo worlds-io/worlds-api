@@ -1,0 +1,104 @@
+package io.worlds.api.model;
+
+import java.util.Objects;
+
+/**
+ * A detector edge is the pairing of a Detector with its query cursor.
+See [about queries](/guides/types/#queries) for details on how "connection" and "edge" types are used with pagination.
+ */
+public class DetectorEdge implements java.io.Serializable {
+
+    private static final long serialVersionUID = 1L;
+
+    private Detector node;
+    @jakarta.validation.constraints.NotNull
+    private String cursor;
+
+    public DetectorEdge() {
+    }
+
+    public DetectorEdge(Detector node, String cursor) {
+        this.node = node;
+        this.cursor = cursor;
+    }
+
+    /**
+     * Information about a particular Detector.
+     */
+    public Detector getNode() {
+        return node;
+    }
+    /**
+     * Information about a particular Detector.
+     */
+    public void setNode(Detector node) {
+        this.node = node;
+    }
+
+    /**
+     * The cursor to use with the `detectors` query `after` argument.
+     */
+    public String getCursor() {
+        return cursor;
+    }
+    /**
+     * The cursor to use with the `detectors` query `after` argument.
+     */
+    public void setCursor(String cursor) {
+        this.cursor = cursor;
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || getClass() != obj.getClass()) {
+            return false;
+        }
+        final DetectorEdge that = (DetectorEdge) obj;
+        return Objects.equals(node, that.node)
+            && Objects.equals(cursor, that.cursor);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(node, cursor);
+    }
+
+
+    public static DetectorEdge.Builder builder() {
+        return new DetectorEdge.Builder();
+    }
+
+    public static class Builder {
+
+        private Detector node;
+        private String cursor;
+
+        public Builder() {
+        }
+
+        /**
+         * Information about a particular Detector.
+         */
+        public Builder setNode(Detector node) {
+            this.node = node;
+            return this;
+        }
+
+        /**
+         * The cursor to use with the `detectors` query `after` argument.
+         */
+        public Builder setCursor(String cursor) {
+            this.cursor = cursor;
+            return this;
+        }
+
+
+        public DetectorEdge build() {
+            return new DetectorEdge(node, cursor);
+        }
+
+    }
+}

@@ -25,12 +25,16 @@ public class Site implements java.io.Serializable, UnifiedSearchNameResponseEnti
     private java.util.List<Geofence> geofences;
     @jakarta.validation.constraints.NotNull
     private java.util.List<SiteFacility> facilities;
+    @jakarta.validation.constraints.NotNull
+    private java.util.List<Edge> edges;
+    @jakarta.validation.constraints.NotNull
+    private java.util.List<Transcoder> transcoders;
     private Health health;
 
     public Site() {
     }
 
-    public Site(String id, String name, String timezone, GeoJSONPoint position, GeoJSONMultiPolygon polygon, java.util.List<Device> devices, java.util.List<PointOfInterest> pointsOfInterest, java.util.List<Geofence> geofences, java.util.List<SiteFacility> facilities, Health health) {
+    public Site(String id, String name, String timezone, GeoJSONPoint position, GeoJSONMultiPolygon polygon, java.util.List<Device> devices, java.util.List<PointOfInterest> pointsOfInterest, java.util.List<Geofence> geofences, java.util.List<SiteFacility> facilities, java.util.List<Edge> edges, java.util.List<Transcoder> transcoders, Health health) {
         this.id = id;
         this.name = name;
         this.timezone = timezone;
@@ -40,6 +44,8 @@ public class Site implements java.io.Serializable, UnifiedSearchNameResponseEnti
         this.pointsOfInterest = pointsOfInterest;
         this.geofences = geofences;
         this.facilities = facilities;
+        this.edges = edges;
+        this.transcoders = transcoders;
         this.health = health;
     }
 
@@ -161,6 +167,32 @@ public class Site implements java.io.Serializable, UnifiedSearchNameResponseEnti
     }
 
     /**
+     * The edges that serve this site. Empty for a site whose devices use cloud transcoders.
+     */
+    public java.util.List<Edge> getEdges() {
+        return edges;
+    }
+    /**
+     * The edges that serve this site. Empty for a site whose devices use cloud transcoders.
+     */
+    public void setEdges(java.util.List<Edge> edges) {
+        this.edges = edges;
+    }
+
+    /**
+     * The transcoders that serve this site's devices, on its edges or in the cloud.
+     */
+    public java.util.List<Transcoder> getTranscoders() {
+        return transcoders;
+    }
+    /**
+     * The transcoders that serve this site's devices, on its edges or in the cloud.
+     */
+    public void setTranscoders(java.util.List<Transcoder> transcoders) {
+        this.transcoders = transcoders;
+    }
+
+    /**
      * The site's health, rolled up from its components. Null while site health is not enabled for the caller.
      */
     public Health getHealth() {
@@ -191,12 +223,14 @@ public class Site implements java.io.Serializable, UnifiedSearchNameResponseEnti
             && Objects.equals(pointsOfInterest, that.pointsOfInterest)
             && Objects.equals(geofences, that.geofences)
             && Objects.equals(facilities, that.facilities)
+            && Objects.equals(edges, that.edges)
+            && Objects.equals(transcoders, that.transcoders)
             && Objects.equals(health, that.health);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(id, name, timezone, position, polygon, devices, pointsOfInterest, geofences, facilities, health);
+        return Objects.hash(id, name, timezone, position, polygon, devices, pointsOfInterest, geofences, facilities, edges, transcoders, health);
     }
 
 
@@ -215,6 +249,8 @@ public class Site implements java.io.Serializable, UnifiedSearchNameResponseEnti
         private java.util.List<PointOfInterest> pointsOfInterest;
         private java.util.List<Geofence> geofences;
         private java.util.List<SiteFacility> facilities;
+        private java.util.List<Edge> edges;
+        private java.util.List<Transcoder> transcoders;
         private Health health;
 
         public Builder() {
@@ -293,6 +329,22 @@ public class Site implements java.io.Serializable, UnifiedSearchNameResponseEnti
         }
 
         /**
+         * The edges that serve this site. Empty for a site whose devices use cloud transcoders.
+         */
+        public Builder setEdges(java.util.List<Edge> edges) {
+            this.edges = edges;
+            return this;
+        }
+
+        /**
+         * The transcoders that serve this site's devices, on its edges or in the cloud.
+         */
+        public Builder setTranscoders(java.util.List<Transcoder> transcoders) {
+            this.transcoders = transcoders;
+            return this;
+        }
+
+        /**
          * The site's health, rolled up from its components. Null while site health is not enabled for the caller.
          */
         public Builder setHealth(Health health) {
@@ -302,7 +354,7 @@ public class Site implements java.io.Serializable, UnifiedSearchNameResponseEnti
 
 
         public Site build() {
-            return new Site(id, name, timezone, position, polygon, devices, pointsOfInterest, geofences, facilities, health);
+            return new Site(id, name, timezone, position, polygon, devices, pointsOfInterest, geofences, facilities, edges, transcoders, health);
         }
 
     }

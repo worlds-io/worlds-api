@@ -2,8 +2,9 @@
 The health of a site or one of its components, as last judged by the status checker.
 
 The checker judges every component on a fixed interval from the signals it already reports, such as
-heartbeats and check-ins. Every component uses this same type and the same statuses, so any two
-callers asking about the same component get the same answer.
+heartbeats and check-ins. Every level of the API (sites, edges, transcoders, devices and detectors)
+uses this same type and the same statuses, so any two callers asking about the same component get the
+same answer.
 """
 type Health @experimental(reason: "Site health is in development; the shape may change.") {
     """The current status."""
@@ -89,12 +90,12 @@ type HealthComponentRef @experimental(reason: "Site health is in development; th
 enum HealthComponentType @experimental(reason: "Site health is in development; the shape may change.") {
     """A `Site`."""
     SITE
-    """An edge: a Worlds installation at a site."""
+    """An `Edge`: a Worlds installation at a site."""
     EDGE
-    """A transcoder: on an edge or in the cloud, it ingests devices' video."""
+    """A `Transcoder`: on an edge or in the cloud, it ingests devices' video."""
     TRANSCODER
     """A `Device`: a camera."""
     DEVICE
-    """A detector: a model running on one or more devices."""
+    """A `Detector`: a model running on one or more devices."""
     DETECTOR
 }

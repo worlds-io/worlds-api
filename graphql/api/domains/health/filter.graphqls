@@ -1,0 +1,44 @@
+"""
+`FilterHealthStatusInput` allows for filtering based on a HealthStatus. Only one field should be provided per filter object.
+"""
+input FilterHealthStatusInput @experimental(reason: "Site health is in development; the shape may change.") {
+    """
+    If provided, the HealthStatus must be equal to the value provided to match the filter.
+    """
+    eq: HealthStatus
+    """
+    If provided, the HealthStatus must not be equal to the value provided to match the filter.
+    """
+    ne: HealthStatus
+    """
+    If provided, the HealthStatus must be present in the list provided to match the filter.
+    """
+    in: [HealthStatus!]
+}
+
+"""
+FilterHealthInput filters sites or components by their health.
+Only one field should be provided per Filter object unless using an operator (`and` `or` `not`) as specified below.
+"""
+input FilterHealthInput @experimental(reason: "Site health is in development; the shape may change.") {
+    """
+    If provided, specifies filters that work against the current status.
+    """
+    status: FilterHealthStatusInput
+    """
+    If provided, specifies filters that work against when the current status began.
+    """
+    since: FilterDateTimeOffsetInput
+    """
+    If provided, health must pass all filters in this list to match the current filter.
+    """
+    and: [FilterHealthInput!]
+    """
+    If provided, health must pass at least one of the filters in this list to match the current filter.
+    """
+    or: [FilterHealthInput!]
+    """
+    If provided, health may not match this filter to match the current filter.
+    """
+    not: FilterHealthInput
+}
