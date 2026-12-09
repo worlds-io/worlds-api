@@ -30,12 +30,18 @@ input EdgesSort @experimental(reason: "Site health is in development; the shape 
 }
 
 extend type Query {
-    """Look up an edge by its unique identifier."""
+    """
+    Look up an edge by its unique identifier. Null unless the edge serves at least one site the caller
+    can read.
+    """
     edge(
         """The edge's unique identifier."""
         id: ID!
     ): Edge @experimental(reason: "Site health is in development; the shape may change.")
-    """Find edges based on a set of filters."""
+    """
+    Find edges based on a set of filters. Only edges serving at least one site the caller can read are
+    returned.
+    """
     edges(
         """Filter edges by id, name, site and/or health."""
         filter: FilterEdgeInput

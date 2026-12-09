@@ -3,8 +3,7 @@ package io.worlds.api.model;
 import java.util.Objects;
 
 /**
- * A reference to a site or component. It is returned even when the caller cannot read the component
-itself, such as an edge shared with a site the caller does not hold, so only its name is given.
+ * A reference to a site or component, giving only its type, id and name.
  */
 public class HealthComponentRef implements java.io.Serializable {
 

@@ -30,7 +30,10 @@ input DetectorsSort @experimental(reason: "Site health is in development; the sh
 }
 
 extend type Query {
-    """Look up a detector by its unique identifier."""
+    """
+    Look up a detector by its unique identifier. Null unless the detector runs on at least one device the
+    caller can read.
+    """
     detector(
         """The detector's unique identifier."""
         id: ID!
