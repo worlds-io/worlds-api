@@ -12,7 +12,12 @@ public enum SitesSortField {
     /**
      * Sort the resulting list by the `sites`'s name.
      */
-    NAME("NAME");
+    NAME("NAME"),
+    /**
+     * Sort the resulting list by when the site's current health status began.
+Rejected with an error while site health is not enabled for the caller.
+     */
+    HEALTH_SINCE("HEALTH_SINCE");
 
     private final String graphqlName;
 

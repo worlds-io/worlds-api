@@ -22,7 +22,7 @@ public enum HealthReasonCode {
      */
     CAUSED_BY_UPSTREAM("CAUSED_BY_UPSTREAM"),
     /**
-     * The site has a down edge or transcoder, or more of its enabled devices down than the threshold allows.
+     * The site has a down component, but not every enabled device is down.
      */
     SITE_COMPONENTS_DOWN("SITE_COMPONENTS_DOWN"),
     /**

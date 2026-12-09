@@ -13,10 +13,7 @@ type Health @experimental(reason: "Site health is in development; the shape may 
     reason: HealthReason
     """When the component entered its current `status`."""
     since: DateTimeOffset!
-    """
-    When the status checker last ran. If this is more than a minute old, status checking is delayed
-    and `status` may be out of date.
-    """
+    """When the status checker last checked this type of component."""
     checkedAt: DateTimeOffset!
 }
 
@@ -24,7 +21,10 @@ type Health @experimental(reason: "Site health is in development; the shape may 
 enum HealthStatus @experimental(reason: "Site health is in development; the shape may change.") {
     """Online and checking in."""
     HEALTHY
-    """Some of its components are down."""
+    """
+    Some of its components are down. A site is `DEGRADED` when any of its components is down, and not
+    every enabled device is. `SiteHealthSummary.problems` lists which.
+    """
     DEGRADED
     """Not working: it has stopped checking in, or everything at the site has."""
     DOWN
@@ -61,7 +61,7 @@ enum HealthReasonCode @experimental(reason: "Site health is in development; the 
     TURNED_OFF
     """The component is down because the upstream component in `cause` is down."""
     CAUSED_BY_UPSTREAM
-    """The site has a down edge or transcoder, or more of its enabled devices down than the threshold allows."""
+    """The site has a down component, but not every enabled device is down."""
     SITE_COMPONENTS_DOWN
     """Every enabled device at the site is down."""
     SITE_ALL_DEVICES_DOWN
@@ -97,4 +97,50 @@ enum HealthComponentType @experimental(reason: "Site health is in development; t
     DEVICE
     """A `Detector`: a model running on one or more devices."""
     DETECTOR
+}
+
+"""What is wrong at a site, how much of the site it affects, and counts of its components by status."""
+type SiteHealthSummary @experimental(reason: "Site health is in development; the shape may change.") {
+    """
+    The site's problems as root causes, each counted once, worst first: down before degraded, then by
+    devices affected, then by component type and id. The first is the site's top problem.
+    """
+    problems: [SiteHealthProblem!]!
+    """Counts of the site's devices by status."""
+    devices: HealthStatusCounts!
+    """Counts of the site's detectors by status, counting a detector once however many devices it runs on."""
+    detectors: HealthStatusCounts!
+    """Counts of the edges serving the site by status."""
+    edges: HealthStatusCounts!
+    """Counts of the transcoders serving the site's devices by status."""
+    transcoders: HealthStatusCounts!
+}
+
+"""One root-cause problem at a site."""
+type SiteHealthProblem @experimental(reason: "Site health is in development; the shape may change.") {
+    """The component at fault."""
+    component: HealthComponentRef!
+    """The component's health."""
+    health: Health!
+    """
+    How many of this site's devices the problem affects. Counts only this site's devices. For a detector,
+    these are the devices it runs on.
+    """
+    affectedDevices: Int!
+}
+
+"""Counts of a set of components by status."""
+type HealthStatusCounts @experimental(reason: "Site health is in development; the shape may change.") {
+    """Every component in the set."""
+    total: Int!
+    """Components that are `HEALTHY`."""
+    healthy: Int!
+    """Components that are `DEGRADED`."""
+    degraded: Int!
+    """Components that are `DOWN`."""
+    down: Int!
+    """Components that are `PENDING`."""
+    pending: Int!
+    """Components that are `DISABLED`."""
+    disabled: Int!
 }

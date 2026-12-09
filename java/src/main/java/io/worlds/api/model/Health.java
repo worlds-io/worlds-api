@@ -72,15 +72,13 @@ public class Health implements java.io.Serializable {
     }
 
     /**
-     * When the status checker last ran. If this is more than a minute old, status checking is delayed
-and `status` may be out of date.
+     * When the status checker last checked this type of component.
      */
     public java.time.OffsetDateTime getCheckedAt() {
         return checkedAt;
     }
     /**
-     * When the status checker last ran. If this is more than a minute old, status checking is delayed
-and `status` may be out of date.
+     * When the status checker last checked this type of component.
      */
     public void setCheckedAt(java.time.OffsetDateTime checkedAt) {
         this.checkedAt = checkedAt;
@@ -146,8 +144,7 @@ and `status` may be out of date.
         }
 
         /**
-         * When the status checker last ran. If this is more than a minute old, status checking is delayed
-and `status` may be out of date.
+         * When the status checker last checked this type of component.
          */
         public Builder setCheckedAt(java.time.OffsetDateTime checkedAt) {
             this.checkedAt = checkedAt;
