@@ -10,6 +10,15 @@ enum SitesSortField {
     Sort the resulting list by the `sites`'s name.
     """
     NAME
+    """
+    Sort the resulting list by when the site was created.
+    """
+    CREATED_AT
+    """
+    Sort the resulting list by when the site's current health status began. Site health is in
+    development; this value may change.
+    """
+    HEALTH_SINCE
 }
 
 """

@@ -28,6 +28,11 @@ type Site {
     The site's health, rolled up from its components. Null while site health is not enabled for the caller.
     """
     health: Health @experimental(reason: "Site health is in development; the shape may change.")
+    """
+    What is wrong at the site and counts of its components by status. Null while site health is not
+    enabled for the caller.
+    """
+    healthSummary: SiteHealthSummary @experimental(reason: "Site health is in development; the shape may change.")
 }
 
 """

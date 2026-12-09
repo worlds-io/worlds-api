@@ -10,7 +10,7 @@ public enum HealthStatus {
      */
     HEALTHY("HEALTHY"),
     /**
-     * Some of its components are down.
+     * Some of its components are down. For a site, `SiteHealthSummary.problems` lists which.
      */
     DEGRADED("DEGRADED"),
     /**
