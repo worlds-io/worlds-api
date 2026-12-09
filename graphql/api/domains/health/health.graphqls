@@ -151,7 +151,7 @@ type HealthMessage @experimental(reason: "Site health is in development; the sha
     component: HealthComponentRef!
     """
     The sites the component belongs to or serves, limited to the sites the caller can read. For a site,
-    its own id.
+    its own id. For a detector, the sites of the devices it runs on.
     """
     siteIds: [ID!]!
     """

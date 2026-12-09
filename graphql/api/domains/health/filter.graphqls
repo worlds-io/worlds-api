@@ -78,7 +78,8 @@ input FilterHealthMessageInput @experimental(reason: "Site health is in developm
     type: FilterHealthComponentTypeInput
     """
     If provided, specifies filters that work against the sites a component belongs to or serves. A
-    component matches if any of its sites match, and a site matches against itself.
+    component matches if any of its sites match, and a site matches against itself. A detector's sites
+    are the sites of the devices it runs on. Sites the caller cannot read are ignored when matching.
     """
     site: FilterSiteInput
     """
