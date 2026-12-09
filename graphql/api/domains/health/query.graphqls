@@ -1,4 +1,0 @@
-extend type Query {
-    """The thresholds the site health status checker applies."""
-    healthSettings: HealthSettings! @experimental(reason: "Site health is in development; the shape may change.")
-}

@@ -10,7 +10,9 @@ public enum HealthStatus {
      */
     HEALTHY("HEALTHY"),
     /**
-     * Some of its components are down. For a site, `SiteHealthSummary.problems` lists which.
+     * Some of its components are down. A site is `DEGRADED` when any of its devices, or any edge or
+transcoder serving it, is down, and not every enabled device is. `SiteHealthSummary.problems`
+lists which.
      */
     DEGRADED("DEGRADED"),
     /**
