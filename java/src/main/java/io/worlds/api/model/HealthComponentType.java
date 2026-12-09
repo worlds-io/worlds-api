@@ -10,11 +10,11 @@ public enum HealthComponentType {
      */
     SITE("SITE"),
     /**
-     * An edge: a Worlds installation at a site.
+     * An `Edge`: a Worlds installation at a site.
      */
     EDGE("EDGE"),
     /**
-     * A transcoder: on an edge or in the cloud, it ingests devices' video.
+     * A `Transcoder`: on an edge or in the cloud, it ingests devices' video.
      */
     TRANSCODER("TRANSCODER"),
     /**
@@ -22,7 +22,7 @@ public enum HealthComponentType {
      */
     DEVICE("DEVICE"),
     /**
-     * A detector: a model running on one or more devices.
+     * A `Detector`: a model running on one or more devices.
      */
     DETECTOR("DETECTOR");
 

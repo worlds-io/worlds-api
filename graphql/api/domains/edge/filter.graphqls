@@ -1,0 +1,35 @@
+"""
+FilterEdgeInput filters edges based on criteria described below.
+Only one field should be provided per Filter object unless using an operator (`and` `or` `not`) as specified below.
+"""
+input FilterEdgeInput @experimental(reason: "Site health is in development; the shape may change.") {
+    """
+    If provided, specifies filters that work against the edge's unique id.
+    """
+    id: FilterIDInput
+    """
+    If provided, specifies filters that work against the edge's name.
+    """
+    name: FilterStringInput
+    """
+    If provided, specifies filters that work against the sites the edge serves. An edge matches if any
+    of its sites match. Sites the caller cannot read are ignored when matching.
+    """
+    site: FilterSiteInput
+    """
+    If provided, specifies filters that work against the edge's health.
+    """
+    health: FilterHealthInput
+    """
+    If provided, an edge must pass all filters in this list to match the current filter.
+    """
+    and: [FilterEdgeInput!]
+    """
+    If provided, an edge must pass at least one of the filters in this list to match the current filter.
+    """
+    or: [FilterEdgeInput!]
+    """
+    If provided, an edge may not match this filter to match the current filter.
+    """
+    not: FilterEdgeInput
+}

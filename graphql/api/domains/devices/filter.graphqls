@@ -32,6 +32,10 @@ input FilterDeviceInput {
     """
     site: FilterSiteInput
     """
+    If provided, specifies filters that work against the device's health.
+    """
+    health: FilterHealthInput @experimental(reason: "Site health is in development; the shape may change.")
+    """
     If provided, a device must pass all filters in this list to match the current filter.
     """
     and: [FilterDeviceInput!]

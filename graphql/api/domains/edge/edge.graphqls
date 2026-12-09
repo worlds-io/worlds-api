@@ -1,0 +1,19 @@
+"""
+An edge is a Worlds installation at one or more sites, including installations that only transcode. Its
+transcoders ingest the video of the devices at the sites it serves.
+"""
+type Edge @experimental(reason: "Site health is in development; the shape may change.") {
+    """The unique identifier of the edge."""
+    id: ID!
+    """The name of the edge."""
+    name: String!
+    """The sites this edge serves, limited to the sites the caller can read."""
+    sites: [Site!]!
+    """
+    The transcoders running on this edge, limited to the transcoders serving at least one device the
+    caller can read.
+    """
+    transcoders: [Transcoder!]!
+    """The edge's health. Null while site health is not enabled for the caller."""
+    health: Health
+}

@@ -27,12 +27,15 @@ public class Device implements java.io.Serializable {
     private java.util.List<DeviceCalibration> calibrations;
     private PointOfInterest pointOfInterest;
     private java.time.OffsetDateTime lastHeartbeat;
+    private Transcoder transcoder;
+    @jakarta.validation.constraints.NotNull
+    private java.util.List<DeviceDetector> detectors;
     private Health health;
 
     public Device() {
     }
 
-    public Device(String id, String uuid, String externalId, String name, boolean enabled, String address, Double frameRate, GeoJSONPoint position, DataSource dataSource, Site site, String transcoderId, java.util.List<DeviceCalibration> calibrations, PointOfInterest pointOfInterest, java.time.OffsetDateTime lastHeartbeat, Health health) {
+    public Device(String id, String uuid, String externalId, String name, boolean enabled, String address, Double frameRate, GeoJSONPoint position, DataSource dataSource, Site site, String transcoderId, java.util.List<DeviceCalibration> calibrations, PointOfInterest pointOfInterest, java.time.OffsetDateTime lastHeartbeat, Transcoder transcoder, java.util.List<DeviceDetector> detectors, Health health) {
         this.id = id;
         this.uuid = uuid;
         this.externalId = externalId;
@@ -47,6 +50,8 @@ public class Device implements java.io.Serializable {
         this.calibrations = calibrations;
         this.pointOfInterest = pointOfInterest;
         this.lastHeartbeat = lastHeartbeat;
+        this.transcoder = transcoder;
+        this.detectors = detectors;
         this.health = health;
     }
 
@@ -233,6 +238,32 @@ public class Device implements java.io.Serializable {
     }
 
     /**
+     * The transcoder this device is assigned to.
+     */
+    public Transcoder getTranscoder() {
+        return transcoder;
+    }
+    /**
+     * The transcoder this device is assigned to.
+     */
+    public void setTranscoder(Transcoder transcoder) {
+        this.transcoder = transcoder;
+    }
+
+    /**
+     * The detectors running on this device, each with its health on this device.
+     */
+    public java.util.List<DeviceDetector> getDetectors() {
+        return detectors;
+    }
+    /**
+     * The detectors running on this device, each with its health on this device.
+     */
+    public void setDetectors(java.util.List<DeviceDetector> detectors) {
+        this.detectors = detectors;
+    }
+
+    /**
      * The device's health. Null while site health is not enabled for the caller.
      */
     public Health getHealth() {
@@ -268,12 +299,14 @@ public class Device implements java.io.Serializable {
             && Objects.equals(calibrations, that.calibrations)
             && Objects.equals(pointOfInterest, that.pointOfInterest)
             && Objects.equals(lastHeartbeat, that.lastHeartbeat)
+            && Objects.equals(transcoder, that.transcoder)
+            && Objects.equals(detectors, that.detectors)
             && Objects.equals(health, that.health);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(id, uuid, externalId, name, enabled, address, frameRate, position, dataSource, site, transcoderId, calibrations, pointOfInterest, lastHeartbeat, health);
+        return Objects.hash(id, uuid, externalId, name, enabled, address, frameRate, position, dataSource, site, transcoderId, calibrations, pointOfInterest, lastHeartbeat, transcoder, detectors, health);
     }
 
 
@@ -297,6 +330,8 @@ public class Device implements java.io.Serializable {
         private java.util.List<DeviceCalibration> calibrations;
         private PointOfInterest pointOfInterest;
         private java.time.OffsetDateTime lastHeartbeat;
+        private Transcoder transcoder;
+        private java.util.List<DeviceDetector> detectors;
         private Health health;
 
         public Builder() {
@@ -415,6 +450,22 @@ public class Device implements java.io.Serializable {
         }
 
         /**
+         * The transcoder this device is assigned to.
+         */
+        public Builder setTranscoder(Transcoder transcoder) {
+            this.transcoder = transcoder;
+            return this;
+        }
+
+        /**
+         * The detectors running on this device, each with its health on this device.
+         */
+        public Builder setDetectors(java.util.List<DeviceDetector> detectors) {
+            this.detectors = detectors;
+            return this;
+        }
+
+        /**
          * The device's health. Null while site health is not enabled for the caller.
          */
         public Builder setHealth(Health health) {
@@ -424,7 +475,7 @@ public class Device implements java.io.Serializable {
 
 
         public Device build() {
-            return new Device(id, uuid, externalId, name, enabled, address, frameRate, position, dataSource, site, transcoderId, calibrations, pointOfInterest, lastHeartbeat, health);
+            return new Device(id, uuid, externalId, name, enabled, address, frameRate, position, dataSource, site, transcoderId, calibrations, pointOfInterest, lastHeartbeat, transcoder, detectors, health);
         }
 
     }

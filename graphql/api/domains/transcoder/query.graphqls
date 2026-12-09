@@ -1,0 +1,56 @@
+"""
+Indicates the field used for sorting a `transcoders` query.
+"""
+enum TranscodersSortField @experimental(reason: "Site health is in development; the shape may change.") {
+    """
+    Sort the resulting list by the transcoder's unique identifier.
+    """
+    ID
+    """
+    Sort the resulting list by the transcoder's name.
+    """
+    NAME
+    """
+    Sort the resulting list by when the transcoder's current health status began.
+    Rejected with an error while site health is not enabled for the caller.
+    """
+    HEALTH_SINCE
+}
+
+"""
+TranscodersSort allows for sorting a `transcoders` query by field and direction.
+"""
+input TranscodersSort @experimental(reason: "Site health is in development; the shape may change.") {
+    """
+    Any sortable field available to the `TranscodersSort`. See the link to the type below
+    for more details.
+    """
+    field: TranscodersSortField!
+    """Sort direction. See the link to the type below for more details."""
+    direction: SortDirection!
+}
+
+extend type Query {
+    """
+    Look up a transcoder by its unique identifier. Null unless the transcoder serves at least one device
+    the caller can read.
+    """
+    transcoder(
+        """The transcoder's unique identifier."""
+        id: ID!
+    ): Transcoder @experimental(reason: "Site health is in development; the shape may change.")
+    """
+    Find transcoders based on a set of filters. Only transcoders serving at least one device the caller
+    can read are returned.
+    """
+    transcoders(
+        """Filter transcoders by id, name, site, edge and/or health."""
+        filter: FilterTranscoderInput
+        """Returns the first _n_ elements from the list."""
+        first: Int! = 20
+        """Returns the elements in the list that come after the specified cursor."""
+        after: String
+        """The field and direction by which to sort the results"""
+        sort: [TranscodersSort!]! = [{field: NAME, direction: ASC}, {field: ID, direction: ASC}]
+    ): TranscoderConnection @experimental(reason: "Site health is in development; the shape may change.")
+}

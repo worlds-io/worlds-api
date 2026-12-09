@@ -12,6 +12,10 @@ input FilterSiteInput {
     """
     name: FilterStringInput
     """
+    If provided, specifies filters that work against the Site's health.
+    """
+    health: FilterHealthInput @experimental(reason: "Site health is in development; the shape may change.")
+    """
     If provided, a site must pass all filters in this list to match the current filter.
     """
     and: [FilterSiteInput!]

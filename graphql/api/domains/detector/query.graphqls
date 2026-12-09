@@ -1,0 +1,56 @@
+"""
+Indicates the field used for sorting a `detectors` query.
+"""
+enum DetectorsSortField @experimental(reason: "Site health is in development; the shape may change.") {
+    """
+    Sort the resulting list by the detector's unique identifier.
+    """
+    ID
+    """
+    Sort the resulting list by the detector's name.
+    """
+    NAME
+    """
+    Sort the resulting list by when the detector's current health status began.
+    Rejected with an error while site health is not enabled for the caller.
+    """
+    HEALTH_SINCE
+}
+
+"""
+DetectorsSort allows for sorting a `detectors` query by field and direction.
+"""
+input DetectorsSort @experimental(reason: "Site health is in development; the shape may change.") {
+    """
+    Any sortable field available to the `DetectorsSort`. See the link to the type below
+    for more details.
+    """
+    field: DetectorsSortField!
+    """Sort direction. See the link to the type below for more details."""
+    direction: SortDirection!
+}
+
+extend type Query {
+    """
+    Look up a detector by its unique identifier. Null unless the detector runs on at least one device the
+    caller can read.
+    """
+    detector(
+        """The detector's unique identifier."""
+        id: ID!
+    ): Detector @experimental(reason: "Site health is in development; the shape may change.")
+    """
+    Find detectors based on a set of filters. Only detectors running on at least one device the caller
+    can read are returned.
+    """
+    detectors(
+        """Filter detectors by id, name, device and/or health."""
+        filter: FilterDetectorInput
+        """Returns the first _n_ elements from the list."""
+        first: Int! = 20
+        """Returns the elements in the list that come after the specified cursor."""
+        after: String
+        """The field and direction by which to sort the results"""
+        sort: [DetectorsSort!]! = [{field: NAME, direction: ASC}, {field: ID, direction: ASC}]
+    ): DetectorConnection @experimental(reason: "Site health is in development; the shape may change.")
+}

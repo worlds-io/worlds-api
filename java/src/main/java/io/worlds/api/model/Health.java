@@ -6,8 +6,9 @@ import java.util.Objects;
  * The health of a site or one of its components, as last judged by the status checker.
 
 The checker judges every component on a fixed interval from the signals it already reports, such as
-heartbeats and check-ins. Every component uses this same type and the same statuses, so any two
-callers asking about the same component get the same answer.
+heartbeats and check-ins. Every level of the API (sites, edges, transcoders, devices and detectors)
+uses this same type and the same statuses, so any two callers asking about the same component get the
+same answer.
  */
 public class Health implements java.io.Serializable {
 

@@ -1,0 +1,31 @@
+"""
+A detector is a model running on one or more devices. A detector that runs on many devices is one
+detector; its health on each device is `DeviceDetector.health`.
+"""
+type Detector @experimental(reason: "Site health is in development; the shape may change.") {
+    """The unique identifier of the detector."""
+    id: ID!
+    """The name of the detector."""
+    name: String!
+    """`true` if the detector is turned on."""
+    enabled: Boolean!
+    """The devices this detector runs on, limited to the devices the caller can read."""
+    devices: [Device!]!
+    """
+    The detector's own health, from its check-ins. Null while site health is not enabled for the caller.
+    """
+    health: Health
+}
+
+"""A detector as it runs on one device."""
+type DeviceDetector @experimental(reason: "Site health is in development; the shape may change.") {
+    """The detector."""
+    detector: Detector!
+    """
+    The detector's health on this device. While the device is down, an enabled detector is `DOWN` with
+    the device's `cause`, or the device itself when the device has none. Otherwise, and always for a
+    `DISABLED` detector, it is the detector's own health. Null while site health is not enabled for the
+    caller.
+    """
+    health: Health
+}
