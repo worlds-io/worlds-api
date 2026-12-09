@@ -15,6 +15,7 @@ public enum DetectorsSortField {
     NAME("NAME"),
     /**
      * Sort the resulting list by when the detector's current health status began.
+Rejected with an error while site health is not enabled for the caller.
      */
     HEALTH_SINCE("HEALTH_SINCE");
 

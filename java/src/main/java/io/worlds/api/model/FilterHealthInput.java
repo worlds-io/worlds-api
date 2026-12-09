@@ -3,7 +3,8 @@ package io.worlds.api.model;
 import java.util.Objects;
 
 /**
- * FilterHealthInput filters sites or components by their health.
+ * FilterHealthInput filters sites or components by their health. Rejected with an error while site health
+is not enabled for the caller.
 Only one field should be provided per Filter object unless using an operator (`and` `or` `not`) as specified below.
  */
 public class FilterHealthInput implements java.io.Serializable {
