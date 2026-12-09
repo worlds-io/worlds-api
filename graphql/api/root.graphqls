@@ -9,4 +9,4 @@ Indicates that the annotated type or field is experimental and may change in the
 """
 directive @experimental(
     reason: String
-) on INPUT_OBJECT | INPUT_FIELD_DEFINITION | OBJECT | ENUM | FIELD_DEFINITION
+) on INPUT_OBJECT | INPUT_FIELD_DEFINITION | OBJECT | ENUM | ENUM_VALUE | FIELD_DEFINITION

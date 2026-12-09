@@ -14,12 +14,7 @@ public enum SitesSortField {
      */
     NAME("NAME"),
     /**
-     * Sort the resulting list by when the site was created.
-     */
-    CREATED_AT("CREATED_AT"),
-    /**
-     * Sort the resulting list by when the site's current health status began. Site health is in
-development; this value may change.
+     * Sort the resulting list by when the site's current health status began.
      */
     HEALTH_SINCE("HEALTH_SINCE");
 

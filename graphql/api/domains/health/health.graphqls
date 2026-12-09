@@ -13,10 +13,7 @@ type Health @experimental(reason: "Site health is in development; the shape may 
     reason: HealthReason
     """When the component entered its current `status`."""
     since: DateTimeOffset!
-    """
-    When the status checker last checked this type of component. If this is well behind the current
-    time, status checking is delayed and `status` may be out of date.
-    """
+    """When the status checker last checked this type of component."""
     checkedAt: DateTimeOffset!
 }
 
