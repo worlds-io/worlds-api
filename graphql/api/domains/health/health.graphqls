@@ -151,7 +151,8 @@ type HealthMessage @experimental(reason: "Site health is in development; the sha
     component: HealthComponentRef!
     """
     The sites the component belongs to or serves, limited to the sites the caller can read. For a site,
-    its own id. For a detector, the sites of the devices it runs on.
+    its own id. For a detector, the sites of the devices it runs on. On an `END` message, the sites it
+    had while watched.
     """
     siteIds: [ID!]!
     """
@@ -164,8 +165,8 @@ type HealthMessage @experimental(reason: "Site health is in development; the sha
     """
     `START` when a component enters the watched set, including the baseline emitted on subscribe.
     `UPDATE` for a change of status, reason or cause. `END` when a watched component leaves the set
-    because it stopped matching the filter or was deleted; nothing further follows for it unless it
-    matches again, which starts it again with `START`.
+    because it stopped matching the filter, is no longer visible to the caller, or was deleted; nothing
+    further follows for it unless it matches again, which starts it again with `START`.
     """
     state: MessageState!
 }

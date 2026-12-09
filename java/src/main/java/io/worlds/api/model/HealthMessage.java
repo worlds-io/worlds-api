@@ -45,14 +45,16 @@ public class HealthMessage implements java.io.Serializable {
 
     /**
      * The sites the component belongs to or serves, limited to the sites the caller can read. For a site,
-its own id. For a detector, the sites of the devices it runs on.
+its own id. For a detector, the sites of the devices it runs on. On an `END` message, the sites it
+had while watched.
      */
     public java.util.List<String> getSiteIds() {
         return siteIds;
     }
     /**
      * The sites the component belongs to or serves, limited to the sites the caller can read. For a site,
-its own id. For a detector, the sites of the devices it runs on.
+its own id. For a detector, the sites of the devices it runs on. On an `END` message, the sites it
+had while watched.
      */
     public void setSiteIds(java.util.List<String> siteIds) {
         this.siteIds = siteIds;
@@ -89,8 +91,8 @@ out that status; its new health arrives in the next `START`, if it comes to matc
     /**
      * `START` when a component enters the watched set, including the baseline emitted on subscribe.
 `UPDATE` for a change of status, reason or cause. `END` when a watched component leaves the set
-because it stopped matching the filter or was deleted; nothing further follows for it unless it
-matches again, which starts it again with `START`.
+because it stopped matching the filter, is no longer visible to the caller, or was deleted; nothing
+further follows for it unless it matches again, which starts it again with `START`.
      */
     public MessageState getState() {
         return state;
@@ -98,8 +100,8 @@ matches again, which starts it again with `START`.
     /**
      * `START` when a component enters the watched set, including the baseline emitted on subscribe.
 `UPDATE` for a change of status, reason or cause. `END` when a watched component leaves the set
-because it stopped matching the filter or was deleted; nothing further follows for it unless it
-matches again, which starts it again with `START`.
+because it stopped matching the filter, is no longer visible to the caller, or was deleted; nothing
+further follows for it unless it matches again, which starts it again with `START`.
      */
     public void setState(MessageState state) {
         this.state = state;
@@ -152,7 +154,8 @@ matches again, which starts it again with `START`.
 
         /**
          * The sites the component belongs to or serves, limited to the sites the caller can read. For a site,
-its own id. For a detector, the sites of the devices it runs on.
+its own id. For a detector, the sites of the devices it runs on. On an `END` message, the sites it
+had while watched.
          */
         public Builder setSiteIds(java.util.List<String> siteIds) {
             this.siteIds = siteIds;
@@ -179,8 +182,8 @@ out that status; its new health arrives in the next `START`, if it comes to matc
         /**
          * `START` when a component enters the watched set, including the baseline emitted on subscribe.
 `UPDATE` for a change of status, reason or cause. `END` when a watched component leaves the set
-because it stopped matching the filter or was deleted; nothing further follows for it unless it
-matches again, which starts it again with `START`.
+because it stopped matching the filter, is no longer visible to the caller, or was deleted; nothing
+further follows for it unless it matches again, which starts it again with `START`.
          */
         public Builder setState(MessageState state) {
             this.state = state;
