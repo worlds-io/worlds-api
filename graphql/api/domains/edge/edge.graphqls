@@ -10,7 +10,7 @@ type Edge @experimental(reason: "Site health is in development; the shape may ch
     """The sites this edge serves, limited to the sites the caller can read."""
     sites: [Site!]!
     """
-    The transcoders running on this edge, limited to the transcoders serving a device at a site the
+    The transcoders running on this edge, limited to the transcoders serving at least one device the
     caller can read.
     """
     transcoders: [Transcoder!]!

@@ -31,7 +31,7 @@ input TranscodersSort @experimental(reason: "Site health is in development; the 
 
 extend type Query {
     """
-    Look up a transcoder by its unique identifier. Null unless the transcoder serves a device at a site
+    Look up a transcoder by its unique identifier. Null unless the transcoder serves at least one device
     the caller can read.
     """
     transcoder(
@@ -39,7 +39,7 @@ extend type Query {
         id: ID!
     ): Transcoder @experimental(reason: "Site health is in development; the shape may change.")
     """
-    Find transcoders based on a set of filters. Only transcoders serving a device at a site the caller
+    Find transcoders based on a set of filters. Only transcoders serving at least one device the caller
     can read are returned.
     """
     transcoders(
