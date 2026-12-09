@@ -51,13 +51,15 @@ public class SiteHealthProblem implements java.io.Serializable {
     }
 
     /**
-     * How many of this site's devices the problem affects. Counts only this site's devices.
+     * How many of this site's devices the problem affects. Counts only this site's devices. For a detector,
+these are the devices it runs on.
      */
     public int getAffectedDevices() {
         return affectedDevices;
     }
     /**
-     * How many of this site's devices the problem affects. Counts only this site's devices.
+     * How many of this site's devices the problem affects. Counts only this site's devices. For a detector,
+these are the devices it runs on.
      */
     public void setAffectedDevices(int affectedDevices) {
         this.affectedDevices = affectedDevices;
@@ -113,7 +115,8 @@ public class SiteHealthProblem implements java.io.Serializable {
         }
 
         /**
-         * How many of this site's devices the problem affects. Counts only this site's devices.
+         * How many of this site's devices the problem affects. Counts only this site's devices. For a detector,
+these are the devices it runs on.
          */
         public Builder setAffectedDevices(int affectedDevices) {
             this.affectedDevices = affectedDevices;

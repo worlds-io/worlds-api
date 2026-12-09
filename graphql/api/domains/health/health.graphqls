@@ -22,9 +22,8 @@ enum HealthStatus @experimental(reason: "Site health is in development; the shap
     """Online and checking in."""
     HEALTHY
     """
-    Some of its components are down. A site is `DEGRADED` when any of its devices, or any edge or
-    transcoder serving it, is down, and not every enabled device is. `SiteHealthSummary.problems`
-    lists which.
+    Some of its components are down. A site is `DEGRADED` when any of its components is down, and not
+    every enabled device is. `SiteHealthSummary.problems` lists which.
     """
     DEGRADED
     """Not working: it has stopped checking in, or everything at the site has."""
@@ -62,7 +61,7 @@ enum HealthReasonCode @experimental(reason: "Site health is in development; the 
     TURNED_OFF
     """The component is down because the upstream component in `cause` is down."""
     CAUSED_BY_UPSTREAM
-    """The site has a down device, edge or transcoder, but not every enabled device is down."""
+    """The site has a down component, but not every enabled device is down."""
     SITE_COMPONENTS_DOWN
     """Every enabled device at the site is down."""
     SITE_ALL_DEVICES_DOWN
@@ -123,7 +122,10 @@ type SiteHealthProblem @experimental(reason: "Site health is in development; the
     component: HealthComponentRef!
     """The component's health."""
     health: Health!
-    """How many of this site's devices the problem affects. Counts only this site's devices."""
+    """
+    How many of this site's devices the problem affects. Counts only this site's devices. For a detector,
+    these are the devices it runs on.
+    """
     affectedDevices: Int!
 }
 
