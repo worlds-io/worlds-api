@@ -10,6 +10,7 @@ public class FilterHealthMessageInput implements java.io.Serializable {
 
     private static final long serialVersionUID = 1L;
 
+    private org.springframework.graphql.data.ArgumentValue<FilterIDInput> id = org.springframework.graphql.data.ArgumentValue.omitted();
     private org.springframework.graphql.data.ArgumentValue<FilterHealthComponentTypeInput> type = org.springframework.graphql.data.ArgumentValue.omitted();
     private org.springframework.graphql.data.ArgumentValue<FilterSiteInput> site = org.springframework.graphql.data.ArgumentValue.omitted();
     private org.springframework.graphql.data.ArgumentValue<FilterHealthInput> health = org.springframework.graphql.data.ArgumentValue.omitted();
@@ -21,7 +22,8 @@ public class FilterHealthMessageInput implements java.io.Serializable {
     public FilterHealthMessageInput() {
     }
 
-    public FilterHealthMessageInput(org.springframework.graphql.data.ArgumentValue<FilterHealthComponentTypeInput> type, org.springframework.graphql.data.ArgumentValue<FilterSiteInput> site, org.springframework.graphql.data.ArgumentValue<FilterHealthInput> health, org.springframework.graphql.data.ArgumentValue<FilterMessageStateInput> state, java.util.List<FilterHealthMessageInput> and, java.util.List<FilterHealthMessageInput> or, org.springframework.graphql.data.ArgumentValue<FilterHealthMessageInput> not) {
+    public FilterHealthMessageInput(org.springframework.graphql.data.ArgumentValue<FilterIDInput> id, org.springframework.graphql.data.ArgumentValue<FilterHealthComponentTypeInput> type, org.springframework.graphql.data.ArgumentValue<FilterSiteInput> site, org.springframework.graphql.data.ArgumentValue<FilterHealthInput> health, org.springframework.graphql.data.ArgumentValue<FilterMessageStateInput> state, java.util.List<FilterHealthMessageInput> and, java.util.List<FilterHealthMessageInput> or, org.springframework.graphql.data.ArgumentValue<FilterHealthMessageInput> not) {
+        this.id = id;
         this.type = type;
         this.site = site;
         this.health = health;
@@ -29,6 +31,13 @@ public class FilterHealthMessageInput implements java.io.Serializable {
         this.and = and;
         this.or = or;
         this.not = not;
+    }
+
+    public org.springframework.graphql.data.ArgumentValue<FilterIDInput> getId() {
+        return id;
+    }
+    public void setId(org.springframework.graphql.data.ArgumentValue<FilterIDInput> id) {
+        this.id = id;
     }
 
     public org.springframework.graphql.data.ArgumentValue<FilterHealthComponentTypeInput> getType() {
@@ -89,7 +98,8 @@ public class FilterHealthMessageInput implements java.io.Serializable {
             return false;
         }
         final FilterHealthMessageInput that = (FilterHealthMessageInput) obj;
-        return Objects.equals(type, that.type)
+        return Objects.equals(id, that.id)
+            && Objects.equals(type, that.type)
             && Objects.equals(site, that.site)
             && Objects.equals(health, that.health)
             && Objects.equals(state, that.state)
@@ -100,7 +110,7 @@ public class FilterHealthMessageInput implements java.io.Serializable {
 
     @Override
     public int hashCode() {
-        return Objects.hash(type, site, health, state, and, or, not);
+        return Objects.hash(id, type, site, health, state, and, or, not);
     }
 
 
@@ -110,6 +120,7 @@ public class FilterHealthMessageInput implements java.io.Serializable {
 
     public static class Builder {
 
+        private org.springframework.graphql.data.ArgumentValue<FilterIDInput> id = org.springframework.graphql.data.ArgumentValue.omitted();
         private org.springframework.graphql.data.ArgumentValue<FilterHealthComponentTypeInput> type = org.springframework.graphql.data.ArgumentValue.omitted();
         private org.springframework.graphql.data.ArgumentValue<FilterSiteInput> site = org.springframework.graphql.data.ArgumentValue.omitted();
         private org.springframework.graphql.data.ArgumentValue<FilterHealthInput> health = org.springframework.graphql.data.ArgumentValue.omitted();
@@ -119,6 +130,11 @@ public class FilterHealthMessageInput implements java.io.Serializable {
         private org.springframework.graphql.data.ArgumentValue<FilterHealthMessageInput> not = org.springframework.graphql.data.ArgumentValue.omitted();
 
         public Builder() {
+        }
+
+        public Builder setId(org.springframework.graphql.data.ArgumentValue<FilterIDInput> id) {
+            this.id = id;
+            return this;
         }
 
         public Builder setType(org.springframework.graphql.data.ArgumentValue<FilterHealthComponentTypeInput> type) {
@@ -158,7 +174,7 @@ public class FilterHealthMessageInput implements java.io.Serializable {
 
 
         public FilterHealthMessageInput build() {
-            return new FilterHealthMessageInput(type, site, health, state, and, or, not);
+            return new FilterHealthMessageInput(id, type, site, health, state, and, or, not);
         }
 
     }

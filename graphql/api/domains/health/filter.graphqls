@@ -68,6 +68,10 @@ Only one field should be provided per Filter object unless using an operator (`a
 """
 input FilterHealthMessageInput @experimental(reason: "Site health is in development; the shape may change.") {
     """
+    If provided, specifies filters that work against the `id` of the site or component.
+    """
+    id: FilterIDInput
+    """
     If provided, specifies filters that work against the kind of component.
     """
     type: FilterHealthComponentTypeInput
