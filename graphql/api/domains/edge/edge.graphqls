@@ -9,7 +9,10 @@ type Edge @experimental(reason: "Site health is in development; the shape may ch
     name: String!
     """The sites this edge serves, limited to the sites the caller can read."""
     sites: [Site!]!
-    """The transcoders running on this edge."""
+    """
+    The transcoders running on this edge, limited to the transcoders serving a device at a site the
+    caller can read.
+    """
     transcoders: [Transcoder!]!
     """The edge's health. Null while site health is not enabled for the caller."""
     health: Health

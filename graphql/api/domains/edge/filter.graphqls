@@ -13,7 +13,7 @@ input FilterEdgeInput @experimental(reason: "Site health is in development; the 
     name: FilterStringInput
     """
     If provided, specifies filters that work against the sites the edge serves. An edge matches if any
-    of its sites match.
+    of its sites match. Sites the caller cannot read are ignored when matching.
     """
     site: FilterSiteInput
     """

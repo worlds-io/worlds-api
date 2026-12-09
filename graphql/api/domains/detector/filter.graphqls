@@ -17,7 +17,7 @@ input FilterDetectorInput @experimental(reason: "Site health is in development; 
     enabled: FilterBooleanInput
     """
     If provided, specifies filters that work against the devices the detector runs on. A detector
-    matches if any of its devices match.
+    matches if any of its devices match. Devices the caller cannot read are ignored when matching.
     """
     device: FilterDeviceInput
     """

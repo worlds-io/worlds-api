@@ -13,7 +13,7 @@ input FilterTranscoderInput @experimental(reason: "Site health is in development
     name: FilterStringInput
     """
     If provided, specifies filters that work against the sites of the transcoder's devices. A transcoder
-    matches if any of its devices' sites match.
+    matches if any of its devices' sites match. Sites the caller cannot read are ignored when matching.
     """
     site: FilterSiteInput
     """

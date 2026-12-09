@@ -71,13 +71,15 @@ public class Edge implements java.io.Serializable {
     }
 
     /**
-     * The transcoders running on this edge.
+     * The transcoders running on this edge, limited to the transcoders serving a device at a site the
+caller can read.
      */
     public java.util.List<Transcoder> getTranscoders() {
         return transcoders;
     }
     /**
-     * The transcoders running on this edge.
+     * The transcoders running on this edge, limited to the transcoders serving a device at a site the
+caller can read.
      */
     public void setTranscoders(java.util.List<Transcoder> transcoders) {
         this.transcoders = transcoders;
@@ -158,7 +160,8 @@ public class Edge implements java.io.Serializable {
         }
 
         /**
-         * The transcoders running on this edge.
+         * The transcoders running on this edge, limited to the transcoders serving a device at a site the
+caller can read.
          */
         public Builder setTranscoders(java.util.List<Transcoder> transcoders) {
             this.transcoders = transcoders;

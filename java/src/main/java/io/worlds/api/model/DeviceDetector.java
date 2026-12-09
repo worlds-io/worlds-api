@@ -35,15 +35,17 @@ public class DeviceDetector implements java.io.Serializable {
     }
 
     /**
-     * The detector's health on this device. It is `DOWN`, caused by the device, while the device is down;
-otherwise it is the detector's own health. Null while site health is not enabled for the caller.
+     * The detector's health on this device. While the device is down, it is `DOWN` with the device's
+`cause`, or the device itself when the device has none; otherwise it is the detector's own health.
+Null while site health is not enabled for the caller.
      */
     public Health getHealth() {
         return health;
     }
     /**
-     * The detector's health on this device. It is `DOWN`, caused by the device, while the device is down;
-otherwise it is the detector's own health. Null while site health is not enabled for the caller.
+     * The detector's health on this device. While the device is down, it is `DOWN` with the device's
+`cause`, or the device itself when the device has none; otherwise it is the detector's own health.
+Null while site health is not enabled for the caller.
      */
     public void setHealth(Health health) {
         this.health = health;
@@ -89,8 +91,9 @@ otherwise it is the detector's own health. Null while site health is not enabled
         }
 
         /**
-         * The detector's health on this device. It is `DOWN`, caused by the device, while the device is down;
-otherwise it is the detector's own health. Null while site health is not enabled for the caller.
+         * The detector's health on this device. While the device is down, it is `DOWN` with the device's
+`cause`, or the device itself when the device has none; otherwise it is the detector's own health.
+Null while site health is not enabled for the caller.
          */
         public Builder setHealth(Health health) {
             this.health = health;
