@@ -1,0 +1,25 @@
+extend type Subscription {
+    """
+    Subscribes to the health of sites and their components (edges, transcoders, devices and
+    detectors) selected by the given filter.
+
+    On subscribe, one `START` message is emitted per watched site or component carrying its current
+    health. After that, one `UPDATE` message is emitted each time the status checker records a change
+    of status, reason or cause. Delays before alerting are the subscriber's to apply: messages are
+    sent as soon as a change is recorded.
+
+    A detector's health here is its own. Its health on one device, which follows a down device, is
+    `DeviceDetector.health`.
+
+    Rejected with an error while site health is not enabled for the caller.
+    """
+    health(
+        """
+        Selects the sites and components to watch. If omitted, every site and component visible to the
+        caller is watched. The watched set follows the filter over time: a component that comes to match
+        it is reported with a `START` message, and one that stops matching, is no longer visible to the
+        caller, or is deleted is reported with an `END` message carrying the health it had while watched.
+        """
+        filter: FilterHealthMessageInput
+    ): HealthMessage @experimental(reason: "Site health is in development; the shape may change.")
+}
