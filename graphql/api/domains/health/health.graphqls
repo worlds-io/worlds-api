@@ -151,14 +151,18 @@ type HealthMessage @experimental(reason: "Site health is in development; the sha
     component: HealthComponentRef!
     """The sites the component belongs to or serves, limited to the sites the caller can read."""
     siteIds: [ID!]!
-    """The component's health."""
+    """
+    The component's health. On an `END` message, the health it had while watched, since `END` closes
+    out that status; its new health arrives in the next `START`, if it comes to match the filter again.
+    """
     health: Health!
     """The status before this change. Null on `START` and `END` messages."""
     previousStatus: HealthStatus
     """
     `START` when a component enters the watched set, including the baseline emitted on subscribe.
     `UPDATE` for a change of status, reason or cause. `END` when a watched component leaves the set
-    because it stopped matching the filter or was deleted; no further messages follow for it.
+    because it stopped matching the filter or was deleted; nothing further follows for it unless it
+    matches again, which starts it again with `START`.
     """
     state: MessageState!
 }

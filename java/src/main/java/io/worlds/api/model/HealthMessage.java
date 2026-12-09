@@ -57,13 +57,15 @@ public class HealthMessage implements java.io.Serializable {
     }
 
     /**
-     * The component's health.
+     * The component's health. On an `END` message, the health it had while watched, since `END` closes
+out that status; its new health arrives in the next `START`, if it comes to match the filter again.
      */
     public Health getHealth() {
         return health;
     }
     /**
-     * The component's health.
+     * The component's health. On an `END` message, the health it had while watched, since `END` closes
+out that status; its new health arrives in the next `START`, if it comes to match the filter again.
      */
     public void setHealth(Health health) {
         this.health = health;
@@ -85,7 +87,8 @@ public class HealthMessage implements java.io.Serializable {
     /**
      * `START` when a component enters the watched set, including the baseline emitted on subscribe.
 `UPDATE` for a change of status, reason or cause. `END` when a watched component leaves the set
-because it stopped matching the filter or was deleted; no further messages follow for it.
+because it stopped matching the filter or was deleted; nothing further follows for it unless it
+matches again, which starts it again with `START`.
      */
     public MessageState getState() {
         return state;
@@ -93,7 +96,8 @@ because it stopped matching the filter or was deleted; no further messages follo
     /**
      * `START` when a component enters the watched set, including the baseline emitted on subscribe.
 `UPDATE` for a change of status, reason or cause. `END` when a watched component leaves the set
-because it stopped matching the filter or was deleted; no further messages follow for it.
+because it stopped matching the filter or was deleted; nothing further follows for it unless it
+matches again, which starts it again with `START`.
      */
     public void setState(MessageState state) {
         this.state = state;
@@ -153,7 +157,8 @@ because it stopped matching the filter or was deleted; no further messages follo
         }
 
         /**
-         * The component's health.
+         * The component's health. On an `END` message, the health it had while watched, since `END` closes
+out that status; its new health arrives in the next `START`, if it comes to match the filter again.
          */
         public Builder setHealth(Health health) {
             this.health = health;
@@ -171,7 +176,8 @@ because it stopped matching the filter or was deleted; no further messages follo
         /**
          * `START` when a component enters the watched set, including the baseline emitted on subscribe.
 `UPDATE` for a change of status, reason or cause. `END` when a watched component leaves the set
-because it stopped matching the filter or was deleted; no further messages follow for it.
+because it stopped matching the filter or was deleted; nothing further follows for it unless it
+matches again, which starts it again with `START`.
          */
         public Builder setState(MessageState state) {
             this.state = state;

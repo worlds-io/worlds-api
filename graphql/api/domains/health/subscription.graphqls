@@ -16,7 +16,7 @@ extend type Subscription {
         Selects the sites and components to watch. If omitted, every site and component visible to the
         caller is watched. The watched set follows the filter over time: a component that comes to match
         it is reported with a `START` message, and one that stops matching or is deleted is reported with
-        one final `END` message and nothing further.
+        an `END` message carrying the health it had while watched.
         """
         filter: FilterHealthMessageInput
     ): HealthMessage @experimental(reason: "Site health is in development; the shape may change.")
