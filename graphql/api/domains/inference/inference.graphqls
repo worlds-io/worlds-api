@@ -89,3 +89,66 @@ type EmbeddingResult {
     """
     regionIndex: Int
 }
+
+"""This input type is used to detect what a data source sees."""
+input DetectSceneInput {
+    """The ID of the data source"""
+    dataSourceId: ID!
+    """
+    Only detections with one of these tags are returned. Every tag must be covered by an on-demand
+    detector on the data source. If omitted, every on-demand detector on the data source is run.
+    """
+    tags: [String!]
+    """
+    The time at which the scene will be detected. Only the current time is supported: omit the
+    value, or pass the current time.
+    """
+    timestamp: DateTimeOffset
+}
+
+type DetectSceneResponse {
+    """
+    The global ID of the frame the detectors ran on. Every detection in the response shares it.
+    """
+    frameId: ID!
+    """
+    The time of the frame the detectors ran on. A live frame is a few seconds older than the request.
+    """
+    frameTimestamp: DateTimeOffset!
+    """Information about the video frame the detectors ran on"""
+    frame: Frame
+    """The detections in the frame"""
+    detections: [SceneDetection!]!
+}
+
+"""
+One object detected in a scene. It is stored as a `Detection` with the same `id`, on a `Track`
+with the ID `trackId` that holds only this detection. Both become available to other queries
+shortly after the response.
+"""
+type SceneDetection {
+    """The unique identifier for the detection."""
+    id: ID!
+    """The unique identifier of the track that is associated with the detection."""
+    trackId: ID!
+    """The class label of the detected object, i.e person, car, truck, etc."""
+    tag: String!
+    """The confidence score for the detection's existence."""
+    confidence: Float!
+    """A GeoJSON polygon that represents the spatial bounds of the detection."""
+    polygon: GeoJSONPolygon
+    """
+    A GeoJSON point that represents the location of the detection in the world. This value may be `null` if the camera that captured the detection hasn't been calibrated. It may also be `null` if the location cannot be calculated (i.e the detected object is in the sky).
+    """
+    position: GeoJSONPoint
+    """
+    A list of Zones with which the detection intersects.
+    """
+    zones: [Zone!]!
+    """
+    A list of Geofences with which the detection intersects.
+    """
+    geofences: [Geofence!]!
+    """Arbitrary metadata associated with the detection."""
+    metadata: JSON
+}
