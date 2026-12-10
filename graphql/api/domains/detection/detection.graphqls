@@ -13,6 +13,10 @@ type Detection {
     timestamp: DateTimeOffset!
     """Information about the video frame in which this detection was captured"""
     frame: Frame
+    """
+    The confidence score for the detection's existence, between `0` and `1`. This value is `null` if no score was recorded for the detection.
+    """
+    confidence: Float
     """A GeoJSON polygon that represents the spatial bounds of the detection."""
     polygon: GeoJSONPolygon
     """

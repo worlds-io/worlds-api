@@ -12,6 +12,11 @@ input FilterDetectionInput {
     """
     trackId: FilterIDInput
     """
+    If provided, specifies filters that work against the global id of the frame in which the detection was captured (`Frame.id`).
+    Every detection from one frame shares it, so `frameId: { eq: ... }` returns one frame's detections together.
+    """
+    frameId: FilterIDInput
+    """
     If provided, specifies filters that work against the unique id of the zone in which a zone event was triggered by the detection.
     """
     zoneId: FilterIDInput
