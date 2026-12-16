@@ -167,4 +167,56 @@ extend type Query {
         """Optional embedding parameters."""
         options: EmbeddingOptionsInput
     ): EmbeddingResponse
+    """Estimate the depth of a data source's asset at a specified timestamp"""
+    depthForDataSource(
+        """The ID of the data source"""
+        dataSourceId: ID!
+        """The time at which the depth will be estimated"""
+        timestamp: DateTimeOffset!
+        """Optional depth parameters."""
+        options: DepthOptionsInput
+    ): DepthResponse
+    """Estimate the depth of a video at the specified timestamp"""
+    depthForVideo(
+        """The ID of the video"""
+        videoId: ID!
+        """The time at which the depth will be estimated"""
+        timestamp: DateTimeOffset!
+        """Optional depth parameters."""
+        options: DepthOptionsInput
+    ): DepthResponse
+    """Estimate the depth of a frame"""
+    depthForFrame(
+        """The ID of the frame"""
+        frameId: ID!
+        """Optional depth parameters."""
+        options: DepthOptionsInput
+    ): DepthResponse
+    """Estimate the depth of an image"""
+    depthForImage(
+        """The ID of the image"""
+        imageId: ID!
+        """Optional depth parameters."""
+        options: DepthOptionsInput
+    ): DepthResponse
+    """Estimate the depth of the image at the specified URL"""
+    depthForUrl(
+        """The URL of the image"""
+        url: String!
+        """Optional depth parameters."""
+        options: DepthOptionsInput
+    ): DepthResponse
+    """
+    Estimate the depth of the whole image that a track's detection is in. The depth is not cropped to the detection.
+    """
+    depthForTrack(
+        """The ID of the track"""
+        trackId: ID!
+        """
+        The time of the track's detection. Will use the nearest detection if there isn't one at this exact timestamp
+        """
+        timestamp: DateTimeOffset!
+        """Optional depth parameters."""
+        options: DepthOptionsInput
+    ): DepthResponse
 }

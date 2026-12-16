@@ -9,13 +9,17 @@ public class SegmentationResult implements java.io.Serializable {
     @jakarta.validation.constraints.NotNull
     private Segment segment;
     private Integer regionIndex;
+    private String promptLabel;
+    private Integer promptIndex;
 
     public SegmentationResult() {
     }
 
-    public SegmentationResult(Segment segment, Integer regionIndex) {
+    public SegmentationResult(Segment segment, Integer regionIndex, String promptLabel, Integer promptIndex) {
         this.segment = segment;
         this.regionIndex = regionIndex;
+        this.promptLabel = promptLabel;
+        this.promptIndex = promptIndex;
     }
 
     /**
@@ -44,6 +48,36 @@ public class SegmentationResult implements java.io.Serializable {
         this.regionIndex = regionIndex;
     }
 
+    /**
+     * The text that this segment matches. Only present for segments found by `texts`.
+     */
+    public String getPromptLabel() {
+        return promptLabel;
+    }
+    /**
+     * The text that this segment matches. Only present for segments found by `texts`.
+     */
+    public void setPromptLabel(String promptLabel) {
+        this.promptLabel = promptLabel;
+    }
+
+    /**
+     * The index of the prompt that produced this segment. Prompts are numbered from 0 in this order: each of the `texts` (or
+a single prompt for the exemplars, if there are no texts), then each of the `regions`, then each of the `points`. When
+everything in the image is segmented, this is the index of the grid point instead.
+     */
+    public Integer getPromptIndex() {
+        return promptIndex;
+    }
+    /**
+     * The index of the prompt that produced this segment. Prompts are numbered from 0 in this order: each of the `texts` (or
+a single prompt for the exemplars, if there are no texts), then each of the `regions`, then each of the `points`. When
+everything in the image is segmented, this is the index of the grid point instead.
+     */
+    public void setPromptIndex(Integer promptIndex) {
+        this.promptIndex = promptIndex;
+    }
+
     @Override
     public boolean equals(Object obj) {
         if (this == obj) {
@@ -54,12 +88,14 @@ public class SegmentationResult implements java.io.Serializable {
         }
         final SegmentationResult that = (SegmentationResult) obj;
         return Objects.equals(segment, that.segment)
-            && Objects.equals(regionIndex, that.regionIndex);
+            && Objects.equals(regionIndex, that.regionIndex)
+            && Objects.equals(promptLabel, that.promptLabel)
+            && Objects.equals(promptIndex, that.promptIndex);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(segment, regionIndex);
+        return Objects.hash(segment, regionIndex, promptLabel, promptIndex);
     }
 
 
@@ -71,6 +107,8 @@ public class SegmentationResult implements java.io.Serializable {
 
         private Segment segment;
         private Integer regionIndex;
+        private String promptLabel;
+        private Integer promptIndex;
 
         public Builder() {
         }
@@ -91,9 +129,27 @@ public class SegmentationResult implements java.io.Serializable {
             return this;
         }
 
+        /**
+         * The text that this segment matches. Only present for segments found by `texts`.
+         */
+        public Builder setPromptLabel(String promptLabel) {
+            this.promptLabel = promptLabel;
+            return this;
+        }
+
+        /**
+         * The index of the prompt that produced this segment. Prompts are numbered from 0 in this order: each of the `texts` (or
+a single prompt for the exemplars, if there are no texts), then each of the `regions`, then each of the `points`. When
+everything in the image is segmented, this is the index of the grid point instead.
+         */
+        public Builder setPromptIndex(Integer promptIndex) {
+            this.promptIndex = promptIndex;
+            return this;
+        }
+
 
         public SegmentationResult build() {
-            return new SegmentationResult(segment, regionIndex);
+            return new SegmentationResult(segment, regionIndex, promptLabel, promptIndex);
         }
 
     }
