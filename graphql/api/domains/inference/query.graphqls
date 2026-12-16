@@ -102,12 +102,15 @@ extend type Query {
         """Optional segmentation parameters."""
         options: SegmentationOptionsInput
     ): SegmentationResponse
-    """Segment an image within the polygon defined by a track's detection"""
+    """
+    Segment the object in a track's detection. The model works with boxes, so the bounding box of the detection is used, and
+    the segment can extend outside it.
+    """
     segmentationForTrack(
         """The ID of the track"""
         trackId: ID!
         """
-        The time of the track's detection. Will use the nearest detection if there isn't one at this exact timestamp
+        The time of the track's detection. Will use the nearest detection within 6 hours if there isn't one at this exact timestamp
         """
         timestamp: DateTimeOffset!
         """Optional segmentation parameters."""
@@ -213,7 +216,7 @@ extend type Query {
         """The ID of the track"""
         trackId: ID!
         """
-        The time of the track's detection. Will use the nearest detection if there isn't one at this exact timestamp
+        The time of the track's detection. Will use the nearest detection within 6 hours if there isn't one at this exact timestamp
         """
         timestamp: DateTimeOffset!
         """Optional depth parameters."""

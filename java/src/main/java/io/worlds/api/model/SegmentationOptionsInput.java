@@ -6,7 +6,8 @@ import java.util.Objects;
  * What to segment. All coordinates are pixels in the source image.
 
 `texts`, `exemplarRegions` and `exemplarPoints` find every matching object in the image. `points` and `regions` each
-select a single object. They can be combined, and the results of all of them are returned together.
+select a single object. They can be combined, and the results of all of them are returned together. `points` and `regions`
+can have at most 128 items in total.
 
 If none of these is specified, everything in the image is segmented (see `pointGridSize`).
  */

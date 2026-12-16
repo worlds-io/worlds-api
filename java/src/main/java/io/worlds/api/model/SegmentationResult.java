@@ -36,13 +36,13 @@ public class SegmentationResult implements java.io.Serializable {
     }
 
     /**
-     * The index of the region in the provided regions array that contains the segment. Only applicable if `regions` was specified in the original query.
+     * The index of the region in the provided regions array that selected the segment. Only applicable if `regions` was specified in the original query.
      */
     public Integer getRegionIndex() {
         return regionIndex;
     }
     /**
-     * The index of the region in the provided regions array that contains the segment. Only applicable if `regions` was specified in the original query.
+     * The index of the region in the provided regions array that selected the segment. Only applicable if `regions` was specified in the original query.
      */
     public void setRegionIndex(Integer regionIndex) {
         this.regionIndex = regionIndex;
@@ -63,16 +63,20 @@ public class SegmentationResult implements java.io.Serializable {
 
     /**
      * The index of the prompt that produced this segment. Prompts are numbered from 0 in this order: each of the `texts` (or
-a single prompt for the exemplars, if there are no texts), then each of the `regions`, then each of the `points`. When
-everything in the image is segmented, this is the index of the grid point instead.
+a single prompt for the exemplars, if there are no texts), then each of the `regions`, then each of the `points`. For
+`segmentationForTrack`, 0 is the track's detection and the `points` start at 1. When everything in the image is
+segmented, this is the index of the grid point instead, counted along each row from the top left. Prompts that found
+nothing are skipped.
      */
     public Integer getPromptIndex() {
         return promptIndex;
     }
     /**
      * The index of the prompt that produced this segment. Prompts are numbered from 0 in this order: each of the `texts` (or
-a single prompt for the exemplars, if there are no texts), then each of the `regions`, then each of the `points`. When
-everything in the image is segmented, this is the index of the grid point instead.
+a single prompt for the exemplars, if there are no texts), then each of the `regions`, then each of the `points`. For
+`segmentationForTrack`, 0 is the track's detection and the `points` start at 1. When everything in the image is
+segmented, this is the index of the grid point instead, counted along each row from the top left. Prompts that found
+nothing are skipped.
      */
     public void setPromptIndex(Integer promptIndex) {
         this.promptIndex = promptIndex;
@@ -122,7 +126,7 @@ everything in the image is segmented, this is the index of the grid point instea
         }
 
         /**
-         * The index of the region in the provided regions array that contains the segment. Only applicable if `regions` was specified in the original query.
+         * The index of the region in the provided regions array that selected the segment. Only applicable if `regions` was specified in the original query.
          */
         public Builder setRegionIndex(Integer regionIndex) {
             this.regionIndex = regionIndex;
@@ -139,8 +143,10 @@ everything in the image is segmented, this is the index of the grid point instea
 
         /**
          * The index of the prompt that produced this segment. Prompts are numbered from 0 in this order: each of the `texts` (or
-a single prompt for the exemplars, if there are no texts), then each of the `regions`, then each of the `points`. When
-everything in the image is segmented, this is the index of the grid point instead.
+a single prompt for the exemplars, if there are no texts), then each of the `regions`, then each of the `points`. For
+`segmentationForTrack`, 0 is the track's detection and the `points` start at 1. When everything in the image is
+segmented, this is the index of the grid point instead, counted along each row from the top left. Prompts that found
+nothing are skipped.
          */
         public Builder setPromptIndex(Integer promptIndex) {
             this.promptIndex = promptIndex;
