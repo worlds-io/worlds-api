@@ -7,9 +7,10 @@ import java.util.Objects;
 
 `texts`, `exemplarRegions` and `exemplarPoints` find every matching object in the image. `points` and `regions` each
 select a single object. They can be combined, and the results of all of them are returned together. `points` and `regions`
-can have at most 128 items in total.
+can have at most 128 items in total, not counting the track's detection for `segmentationForTrack`.
 
-If none of these is specified, everything in the image is segmented (see `pointGridSize`).
+If none of these is specified, everything in the image is segmented (see `pointGridSize`), except for
+`segmentationForTrack`, which always segments the track's detection.
  */
 public class SegmentationOptionsInput implements java.io.Serializable {
 

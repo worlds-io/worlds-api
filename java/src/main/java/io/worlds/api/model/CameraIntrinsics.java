@@ -6,8 +6,8 @@ import java.util.Objects;
  * The camera model estimated from the image itself, not from calibration. `fx` and `cx` are fractions of the image's width,
 and `fy` and `cy` are fractions of its height, so multiply them by the width and height to get pixels.
 
-To convert a pixel to a position in meters, where `u` and `v` are fractions of the width and height:
-Z = depth, X = (u - cx) / fx * Z, Y = (v - cy) / fy * Z.
+To convert the pixel in column `x` and row `y`, counted from 0, to a position in meters:
+u = (x + 0.5) / width, v = (y + 0.5) / height, Z = depth in meters, X = (u - cx) / fx * Z, Y = (v - cy) / fy * Z.
  */
 public class CameraIntrinsics implements java.io.Serializable {
 

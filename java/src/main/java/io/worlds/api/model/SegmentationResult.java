@@ -65,8 +65,8 @@ public class SegmentationResult implements java.io.Serializable {
      * The index of the prompt that produced this segment. Prompts are numbered from 0 in this order: each of the `texts` (or
 a single prompt for the exemplars, if there are no texts), then each of the `regions`, then each of the `points`. For
 `segmentationForTrack`, 0 is the track's detection and the `points` start at 1. When everything in the image is
-segmented, this is the index of the grid point instead, counted along each row from the top left. Prompts that found
-nothing are skipped.
+segmented, this is the index of the grid point instead, counted along each row from the top left. A prompt that found
+nothing has no results, and the others keep their numbers.
      */
     public Integer getPromptIndex() {
         return promptIndex;
@@ -75,8 +75,8 @@ nothing are skipped.
      * The index of the prompt that produced this segment. Prompts are numbered from 0 in this order: each of the `texts` (or
 a single prompt for the exemplars, if there are no texts), then each of the `regions`, then each of the `points`. For
 `segmentationForTrack`, 0 is the track's detection and the `points` start at 1. When everything in the image is
-segmented, this is the index of the grid point instead, counted along each row from the top left. Prompts that found
-nothing are skipped.
+segmented, this is the index of the grid point instead, counted along each row from the top left. A prompt that found
+nothing has no results, and the others keep their numbers.
      */
     public void setPromptIndex(Integer promptIndex) {
         this.promptIndex = promptIndex;
@@ -145,8 +145,8 @@ nothing are skipped.
          * The index of the prompt that produced this segment. Prompts are numbered from 0 in this order: each of the `texts` (or
 a single prompt for the exemplars, if there are no texts), then each of the `regions`, then each of the `points`. For
 `segmentationForTrack`, 0 is the track's detection and the `points` start at 1. When everything in the image is
-segmented, this is the index of the grid point instead, counted along each row from the top left. Prompts that found
-nothing are skipped.
+segmented, this is the index of the grid point instead, counted along each row from the top left. A prompt that found
+nothing has no results, and the others keep their numbers.
          */
         public Builder setPromptIndex(Integer promptIndex) {
             this.promptIndex = promptIndex;

@@ -42,9 +42,10 @@ What to segment. All coordinates are pixels in the source image.
 
 `texts`, `exemplarRegions` and `exemplarPoints` find every matching object in the image. `points` and `regions` each
 select a single object. They can be combined, and the results of all of them are returned together. `points` and `regions`
-can have at most 128 items in total.
+can have at most 128 items in total, not counting the track's detection for `segmentationForTrack`.
 
-If none of these is specified, everything in the image is segmented (see `pointGridSize`).
+If none of these is specified, everything in the image is segmented (see `pointGridSize`), except for
+`segmentationForTrack`, which always segments the track's detection.
 """
 input SegmentationOptionsInput {
     """
@@ -60,8 +61,8 @@ input SegmentationOptionsInput {
     regions: [GeoJSONMultiPolygonInput!]
     """
     Descriptions of the objects to find, such as "forklift" or "person in a red vest". Every object matching each text is
-    returned, with the text in `promptLabel`. At most 16. Keep each one short: the model ignores everything after the first
-    30 tokens (words or parts of words). Cannot be specified for `segmentationForTrack`.
+    returned, with the text in `promptLabel`. At most 16, of up to 256 characters each. The model ignores everything
+    after the first 30 tokens (words or parts of words). Cannot be specified for `segmentationForTrack`.
     """
     texts: [String!]
     """
@@ -77,9 +78,11 @@ input SegmentationOptionsInput {
     """
     Segments everything in the image by looking for an object at each point of an evenly spaced grid. This is the number of
     rows, from 1 to 32. The number of columns is this times the image's width divided by its height, rounded down, so a
-    1920x1080 image with 32 rows has 56 columns. With 1, only the center of the image is used. An image so narrow that this
+    1920x1080 image with 32 rows has 56 columns. Neither is ever more than the image's height or width in pixels. Every
+    second row is shifted right by half a column. With 1, only the center of the image is used. An image so narrow that this
     gives 0 columns has no results. A larger grid finds smaller objects but takes longer. Defaults to 32 when nothing else
-    is specified, and cannot be combined with any other way of choosing what to segment.
+    is specified, and cannot be combined with any other way of choosing what to segment. Cannot be specified for
+    `segmentationForTrack`.
     """
     pointGridSize: Int
     """
@@ -130,8 +133,8 @@ type SegmentationResult {
     The index of the prompt that produced this segment. Prompts are numbered from 0 in this order: each of the `texts` (or
     a single prompt for the exemplars, if there are no texts), then each of the `regions`, then each of the `points`. For
     `segmentationForTrack`, 0 is the track's detection and the `points` start at 1. When everything in the image is
-    segmented, this is the index of the grid point instead, counted along each row from the top left. Prompts that found
-    nothing are skipped.
+    segmented, this is the index of the grid point instead, counted along each row from the top left. A prompt that found
+    nothing has no results, and the others keep their numbers.
     """
     promptIndex: Int
 }
@@ -202,8 +205,8 @@ enum DepthEncoding {
 The camera model estimated from the image itself, not from calibration. `fx` and `cx` are fractions of the image's width,
 and `fy` and `cy` are fractions of its height, so multiply them by the width and height to get pixels.
 
-To convert a pixel to a position in meters, where `u` and `v` are fractions of the width and height:
-Z = depth, X = (u - cx) / fx * Z, Y = (v - cy) / fy * Z.
+To convert the pixel in column `x` and row `y`, counted from 0, to a position in meters:
+u = (x + 0.5) / width, v = (y + 0.5) / height, Z = depth in meters, X = (u - cx) / fx * Z, Y = (v - cy) / fy * Z.
 """
 type CameraIntrinsics {
     """The horizontal focal length"""
