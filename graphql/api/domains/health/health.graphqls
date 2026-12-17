@@ -67,9 +67,9 @@ enum HealthReasonCode @experimental(reason: "Site health is in development; the 
     SITE_ALL_DEVICES_DOWN
     """The site has reported before, and every device at it is turned off."""
     SITE_ALL_DEVICES_OFF
-    """Nothing at the site has reported yet."""
+    """No enabled device at the site has reported yet."""
     SITE_NOTHING_REPORTED
-    """The site has no enabled devices and has never reported."""
+    """The site has no devices, or has no enabled devices and has never reported."""
     SITE_NO_ENABLED_DEVICES
 }
 
@@ -112,7 +112,7 @@ type SiteHealthSummary @experimental(reason: "Site health is in development; the
     detectors: HealthStatusCounts!
     """Counts of the edges serving the site by status."""
     edges: HealthStatusCounts!
-    """Counts of the transcoders serving the site's devices by status."""
+    """Counts of the transcoders serving the site's enabled devices by status."""
     transcoders: HealthStatusCounts!
 }
 
@@ -123,8 +123,8 @@ type SiteHealthProblem @experimental(reason: "Site health is in development; the
     """The component's health."""
     health: Health!
     """
-    How many of this site's devices the problem affects. Counts only this site's devices. For a detector,
-    these are the devices it runs on.
+    How many of this site's enabled devices the problem affects. For a detector, these are the site's
+    enabled devices it runs on.
     """
     affectedDevices: Int!
 }
