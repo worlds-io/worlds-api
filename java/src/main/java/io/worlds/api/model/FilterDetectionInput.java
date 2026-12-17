@@ -12,6 +12,7 @@ public class FilterDetectionInput implements java.io.Serializable {
 
     private org.springframework.graphql.data.ArgumentValue<FilterIDInput> dataSourceId = org.springframework.graphql.data.ArgumentValue.omitted();
     private org.springframework.graphql.data.ArgumentValue<FilterIDInput> trackId = org.springframework.graphql.data.ArgumentValue.omitted();
+    private org.springframework.graphql.data.ArgumentValue<FilterIDInput> frameId = org.springframework.graphql.data.ArgumentValue.omitted();
     private org.springframework.graphql.data.ArgumentValue<FilterIDInput> zoneId = org.springframework.graphql.data.ArgumentValue.omitted();
     private org.springframework.graphql.data.ArgumentValue<FilterIDInput> geofenceId = org.springframework.graphql.data.ArgumentValue.omitted();
     private org.springframework.graphql.data.ArgumentValue<FilterStringInput> tag = org.springframework.graphql.data.ArgumentValue.omitted();
@@ -27,9 +28,10 @@ public class FilterDetectionInput implements java.io.Serializable {
     public FilterDetectionInput() {
     }
 
-    public FilterDetectionInput(org.springframework.graphql.data.ArgumentValue<FilterIDInput> dataSourceId, org.springframework.graphql.data.ArgumentValue<FilterIDInput> trackId, org.springframework.graphql.data.ArgumentValue<FilterIDInput> zoneId, org.springframework.graphql.data.ArgumentValue<FilterIDInput> geofenceId, org.springframework.graphql.data.ArgumentValue<FilterStringInput> tag, FilterDateTimeOffsetInput time, org.springframework.graphql.data.ArgumentValue<FilterPointInput> position, java.util.List<FilterDetectionInput> and, java.util.List<FilterDetectionInput> or, org.springframework.graphql.data.ArgumentValue<FilterDetectionInput> not, org.springframework.graphql.data.ArgumentValue<FilterIDInput> deviceId) {
+    public FilterDetectionInput(org.springframework.graphql.data.ArgumentValue<FilterIDInput> dataSourceId, org.springframework.graphql.data.ArgumentValue<FilterIDInput> trackId, org.springframework.graphql.data.ArgumentValue<FilterIDInput> frameId, org.springframework.graphql.data.ArgumentValue<FilterIDInput> zoneId, org.springframework.graphql.data.ArgumentValue<FilterIDInput> geofenceId, org.springframework.graphql.data.ArgumentValue<FilterStringInput> tag, FilterDateTimeOffsetInput time, org.springframework.graphql.data.ArgumentValue<FilterPointInput> position, java.util.List<FilterDetectionInput> and, java.util.List<FilterDetectionInput> or, org.springframework.graphql.data.ArgumentValue<FilterDetectionInput> not, org.springframework.graphql.data.ArgumentValue<FilterIDInput> deviceId) {
         this.dataSourceId = dataSourceId;
         this.trackId = trackId;
+        this.frameId = frameId;
         this.zoneId = zoneId;
         this.geofenceId = geofenceId;
         this.tag = tag;
@@ -53,6 +55,13 @@ public class FilterDetectionInput implements java.io.Serializable {
     }
     public void setTrackId(org.springframework.graphql.data.ArgumentValue<FilterIDInput> trackId) {
         this.trackId = trackId;
+    }
+
+    public org.springframework.graphql.data.ArgumentValue<FilterIDInput> getFrameId() {
+        return frameId;
+    }
+    public void setFrameId(org.springframework.graphql.data.ArgumentValue<FilterIDInput> frameId) {
+        this.frameId = frameId;
     }
 
     public org.springframework.graphql.data.ArgumentValue<FilterIDInput> getZoneId() {
@@ -131,6 +140,7 @@ public class FilterDetectionInput implements java.io.Serializable {
         final FilterDetectionInput that = (FilterDetectionInput) obj;
         return Objects.equals(dataSourceId, that.dataSourceId)
             && Objects.equals(trackId, that.trackId)
+            && Objects.equals(frameId, that.frameId)
             && Objects.equals(zoneId, that.zoneId)
             && Objects.equals(geofenceId, that.geofenceId)
             && Objects.equals(tag, that.tag)
@@ -144,7 +154,7 @@ public class FilterDetectionInput implements java.io.Serializable {
 
     @Override
     public int hashCode() {
-        return Objects.hash(dataSourceId, trackId, zoneId, geofenceId, tag, time, position, and, or, not, deviceId);
+        return Objects.hash(dataSourceId, trackId, frameId, zoneId, geofenceId, tag, time, position, and, or, not, deviceId);
     }
 
 
@@ -156,6 +166,7 @@ public class FilterDetectionInput implements java.io.Serializable {
 
         private org.springframework.graphql.data.ArgumentValue<FilterIDInput> dataSourceId = org.springframework.graphql.data.ArgumentValue.omitted();
         private org.springframework.graphql.data.ArgumentValue<FilterIDInput> trackId = org.springframework.graphql.data.ArgumentValue.omitted();
+        private org.springframework.graphql.data.ArgumentValue<FilterIDInput> frameId = org.springframework.graphql.data.ArgumentValue.omitted();
         private org.springframework.graphql.data.ArgumentValue<FilterIDInput> zoneId = org.springframework.graphql.data.ArgumentValue.omitted();
         private org.springframework.graphql.data.ArgumentValue<FilterIDInput> geofenceId = org.springframework.graphql.data.ArgumentValue.omitted();
         private org.springframework.graphql.data.ArgumentValue<FilterStringInput> tag = org.springframework.graphql.data.ArgumentValue.omitted();
@@ -176,6 +187,11 @@ public class FilterDetectionInput implements java.io.Serializable {
 
         public Builder setTrackId(org.springframework.graphql.data.ArgumentValue<FilterIDInput> trackId) {
             this.trackId = trackId;
+            return this;
+        }
+
+        public Builder setFrameId(org.springframework.graphql.data.ArgumentValue<FilterIDInput> frameId) {
+            this.frameId = frameId;
             return this;
         }
 
@@ -227,7 +243,7 @@ public class FilterDetectionInput implements java.io.Serializable {
 
 
         public FilterDetectionInput build() {
-            return new FilterDetectionInput(dataSourceId, trackId, zoneId, geofenceId, tag, time, position, and, or, not, deviceId);
+            return new FilterDetectionInput(dataSourceId, trackId, frameId, zoneId, geofenceId, tag, time, position, and, or, not, deviceId);
         }
 
     }

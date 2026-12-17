@@ -1,5 +1,10 @@
 """A frame in a data source's video"""
 type Frame {
+    """
+    The global ID of the frame. Every detection captured in the same frame shares it. It may be
+    `null` for detections stored before frame IDs were recorded, or created through the API.
+    """
+    id: ID
     """The index of the frame in the video"""
     number: Int!
 }
