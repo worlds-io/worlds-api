@@ -10,13 +10,17 @@ public class Segment implements java.io.Serializable {
     private GeoJSONMultiPolygon polygon;
     @jakarta.validation.constraints.NotNull
     private GeoJSONPolygon box;
+    private Double confidence;
+    private java.util.List<Double> embedding;
 
     public Segment() {
     }
 
-    public Segment(GeoJSONMultiPolygon polygon, GeoJSONPolygon box) {
+    public Segment(GeoJSONMultiPolygon polygon, GeoJSONPolygon box, Double confidence, java.util.List<Double> embedding) {
         this.polygon = polygon;
         this.box = box;
+        this.confidence = confidence;
+        this.embedding = embedding;
     }
 
     /**
@@ -45,6 +49,34 @@ public class Segment implements java.io.Serializable {
         this.box = box;
     }
 
+    /**
+     * The model's confidence in the segment, from 0 to 1. Segments selected by `points` or `regions` are returned however low
+their confidence is.
+     */
+    public Double getConfidence() {
+        return confidence;
+    }
+    /**
+     * The model's confidence in the segment, from 0 to 1. Segments selected by `points` or `regions` are returned however low
+their confidence is.
+     */
+    public void setConfidence(Double confidence) {
+        this.confidence = confidence;
+    }
+
+    /**
+     * The embedding vector of the segment. Only present if `generateEmbeddings` was true in the original query.
+     */
+    public java.util.List<Double> getEmbedding() {
+        return embedding;
+    }
+    /**
+     * The embedding vector of the segment. Only present if `generateEmbeddings` was true in the original query.
+     */
+    public void setEmbedding(java.util.List<Double> embedding) {
+        this.embedding = embedding;
+    }
+
     @Override
     public boolean equals(Object obj) {
         if (this == obj) {
@@ -55,12 +87,14 @@ public class Segment implements java.io.Serializable {
         }
         final Segment that = (Segment) obj;
         return Objects.equals(polygon, that.polygon)
-            && Objects.equals(box, that.box);
+            && Objects.equals(box, that.box)
+            && Objects.equals(confidence, that.confidence)
+            && Objects.equals(embedding, that.embedding);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(polygon, box);
+        return Objects.hash(polygon, box, confidence, embedding);
     }
 
 
@@ -72,6 +106,8 @@ public class Segment implements java.io.Serializable {
 
         private GeoJSONMultiPolygon polygon;
         private GeoJSONPolygon box;
+        private Double confidence;
+        private java.util.List<Double> embedding;
 
         public Builder() {
         }
@@ -92,9 +128,26 @@ public class Segment implements java.io.Serializable {
             return this;
         }
 
+        /**
+         * The model's confidence in the segment, from 0 to 1. Segments selected by `points` or `regions` are returned however low
+their confidence is.
+         */
+        public Builder setConfidence(Double confidence) {
+            this.confidence = confidence;
+            return this;
+        }
+
+        /**
+         * The embedding vector of the segment. Only present if `generateEmbeddings` was true in the original query.
+         */
+        public Builder setEmbedding(java.util.List<Double> embedding) {
+            this.embedding = embedding;
+            return this;
+        }
+
 
         public Segment build() {
-            return new Segment(polygon, box);
+            return new Segment(polygon, box, confidence, embedding);
         }
 
     }

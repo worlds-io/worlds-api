@@ -37,15 +37,80 @@ type TextDetection {
     textConfidence: Float!
 }
 
+"""
+What to segment. All coordinates are pixels in the source image.
+
+`texts`, `exemplarRegions` and `exemplarPoints` find every matching object in the image. `points` and `regions` each
+select a single object. They can be combined, and the results of all of them are returned together. `points` and `regions`
+can have at most 128 items in total, not counting the track's detection for `segmentationForTrack`.
+
+If none of these is specified, everything in the image is segmented (see `pointGridSize`), except for
+`segmentationForTrack`, which always segments the track's detection.
+"""
 input SegmentationOptionsInput {
     """
-    The model will only attempt to generate segments at the specified points
+    Returns the single object at each of the specified points, or nothing for a point where no object is found. For
+    `segmentationForTrack`, these are in addition to the track's detection, and can be anywhere in the image.
     """
     points: [GeoJSONPointInput!]
     """
-    The model will only attempt to generate segments inside the specified multipolygons
+    Returns the single object inside each of the specified multipolygons, or nothing for one where no object is found. The
+    model works with boxes, so the bounding box of each multipolygon is used, and the object can extend outside it. Cannot
+    be specified for `segmentationForTrack`, which uses the track's detection.
     """
     regions: [GeoJSONMultiPolygonInput!]
+    """
+    Descriptions of the objects to find, such as "forklift" or "person in a red vest". Every object matching each text is
+    returned, with the text in `promptLabel`. At most 16, of up to 256 characters each. The model ignores everything
+    after the first 30 tokens (words or parts of words). Cannot be specified for `segmentationForTrack`.
+    """
+    texts: [String!]
+    """
+    Example regions. Every object similar to the examples is returned. If `texts` is also specified, the examples refine
+    what each text matches. At most 16. Cannot be specified for `segmentationForTrack`.
+    """
+    exemplarRegions: [SegmentationExemplarRegionInput!]
+    """
+    Example points, used in the same way as `exemplarRegions`. At most 16. Cannot be specified for
+    `segmentationForTrack`.
+    """
+    exemplarPoints: [SegmentationExemplarPointInput!]
+    """
+    Segments everything in the image by looking for an object at each point of an evenly spaced grid. This is the number of
+    rows, from 1 to 32. The number of columns is this times the image's width divided by its height, rounded down, so a
+    1920x1080 image with 32 rows has 56 columns. Neither is ever more than the image's height or width in pixels. Every
+    second row is shifted right by half a column. With 1, only the center of the image is used. An image so narrow that this
+    gives 0 columns has no results. A larger grid finds smaller objects but takes longer. Defaults to 32 when nothing else
+    is specified, and cannot be combined with any other way of choosing what to segment. Cannot be specified for
+    `segmentationForTrack`.
+    """
+    pointGridSize: Int
+    """
+    Whether to generate an embedding vector for each segment. Defaults to false.
+    """
+    generateEmbeddings: Boolean
+}
+
+"""An example region that shows the model what to look for"""
+input SegmentationExemplarRegionInput {
+    """
+    The region containing the example. The model works with boxes, so the bounding box of the multipolygon is used.
+    """
+    region: GeoJSONMultiPolygonInput!
+    """
+    If true, objects similar to this example are excluded instead of included. Defaults to false.
+    """
+    negative: Boolean
+}
+
+"""An example point that shows the model what to look for"""
+input SegmentationExemplarPointInput {
+    """A point on the example"""
+    point: GeoJSONPointInput!
+    """
+    If true, objects similar to this example are excluded instead of included. Defaults to false.
+    """
+    negative: Boolean
 }
 
 type SegmentationResponse {
@@ -57,9 +122,21 @@ type SegmentationResult {
     """The actual segment"""
     segment: Segment!
     """
-    The index of the region in the provided regions array that contains the segment. Only applicable if `regions` was specified in the original query.
+    The index of the region in the provided regions array that selected the segment. Only applicable if `regions` was specified in the original query.
     """
     regionIndex: Int
+    """
+    The text that this segment matches. Only present for segments found by `texts`.
+    """
+    promptLabel: String
+    """
+    The index of the prompt that produced this segment. Prompts are numbered from 0 in this order: each of the `texts` (or
+    a single prompt for the exemplars, if there are no texts), then each of the `regions`, then each of the `points`. For
+    `segmentationForTrack`, 0 is the track's detection and the `points` start at 1. When everything in the image is
+    segmented, this is the index of the grid point instead, counted along each row from the top left. A prompt that found
+    nothing has no results, and the others keep their numbers.
+    """
+    promptIndex: Int
 }
 
 type Segment {
@@ -67,6 +144,15 @@ type Segment {
     polygon: GeoJSONMultiPolygon!
     """A bounding box that covers the entire area of the segment"""
     box: GeoJSONPolygon!
+    """
+    The model's confidence in the segment, from 0 to 1. Segments selected by `points` or `regions` are returned however low
+    their confidence is.
+    """
+    confidence: Float
+    """
+    The embedding vector of the segment. Only present if `generateEmbeddings` was true in the original query.
+    """
+    embedding: [Float!]
 }
 
 input EmbeddingOptionsInput {
@@ -88,4 +174,78 @@ type EmbeddingResult {
     The index of the region in the provided regions array that contains the embedding. Only applicable if `regions` was specified in the original query.
     """
     regionIndex: Int
+}
+
+input DepthOptionsInput {
+    """
+    Whether to also return the surface normals. This makes the response about three to six times larger. Defaults to false.
+    """
+    includeNormals: Boolean
+    """
+    Whether to also return the model's confidence in each pixel. Defaults to false.
+    """
+    includeConfidence: Boolean
+}
+
+"""How to read the pixel values of a depth map"""
+enum DepthEncoding {
+    """
+    Each pixel is a distance in centimeters, so the value divided by 100 is in meters. 0 means that the depth could not be
+    measured, for example for sky, mirrors or glass. 65535 means a distance of at least 655.35 meters.
+    """
+    METRIC_CENTIMETERS
+    """
+    Each pixel is a relative depth from 0 to 65535, where brighter is closer. The values are not distances, and can only be
+    compared within the same image.
+    """
+    NORMALIZED_RELATIVE
+}
+
+"""
+The camera model estimated from the image itself, not from calibration. `fx` and `cx` are fractions of the image's width,
+and `fy` and `cy` are fractions of its height, so multiply them by the width and height to get pixels.
+
+To convert the pixel in column `x` and row `y`, counted from 0, to a position in meters:
+u = (x + 0.5) / width, v = (y + 0.5) / height, Z = depth in meters, X = (u - cx) / fx * Z, Y = (v - cy) / fy * Z.
+"""
+type CameraIntrinsics {
+    """The horizontal focal length"""
+    fx: Float!
+    """The vertical focal length"""
+    fy: Float!
+    """The horizontal position of the optical center"""
+    cx: Float!
+    """The vertical position of the optical center"""
+    cy: Float!
+    """The horizontal field of view, in degrees"""
+    fovXDegrees: Float!
+    """The vertical field of view, in degrees"""
+    fovYDegrees: Float!
+}
+
+"""
+The estimated depth of each pixel in an image. The PNG images have the same dimensions as the source image. The query fails
+if they are larger than 12 MiB in total (16 MiB once base64 encoded), which can happen when requesting normals for a 4K
+image.
+"""
+type DepthResponse {
+    """
+    The depth map, as a base64 encoded 16-bit grayscale PNG. See `encoding` for how to read the values.
+    """
+    depthPng: String!
+    """How to read the values in `depthPng`"""
+    encoding: DepthEncoding!
+    """The camera model estimated from the image. Always present when `encoding` is `METRIC_CENTIMETERS`."""
+    intrinsics: CameraIntrinsics
+    """
+    The surface normals, as a base64 encoded 8-bit color PNG. Each component of the normal is the channel's value / 255 * 2 - 1.
+    The channels are in OpenCV's order: x is blue, y is green and z is red. Only present if `includeNormals` was true in the
+    original query.
+    """
+    normalsPng: String
+    """
+    The model's confidence in each pixel, as a base64 encoded 16-bit grayscale PNG scaled from 0 to 65535. The depth map is
+    already 0 where the confidence is low. Only present if `includeConfidence` was true in the original query.
+    """
+    confidencePng: String
 }
