@@ -19,6 +19,7 @@ public class Detection implements java.io.Serializable {
     @jakarta.validation.constraints.NotNull
     private java.time.OffsetDateTime timestamp;
     private Frame frame;
+    private Double confidence;
     private GeoJSONPolygon polygon;
     private GeoJSONPoint position;
     @jakarta.validation.constraints.NotNull
@@ -46,11 +47,12 @@ public class Detection implements java.io.Serializable {
     public Detection() {
     }
 
-    public Detection(String id, Track track, java.time.OffsetDateTime timestamp, Frame frame, GeoJSONPolygon polygon, GeoJSONPoint position, java.util.List<Zone> zones, java.util.List<Geofence> geofences, java.lang.Object metadata, java.time.OffsetDateTime createdAt, java.time.OffsetDateTime updatedAt, Double direction, java.util.List<String> geofenceIds, java.util.List<String> zoneIds, String globalTrackId, String deviceId, String tag) {
+    public Detection(String id, Track track, java.time.OffsetDateTime timestamp, Frame frame, Double confidence, GeoJSONPolygon polygon, GeoJSONPoint position, java.util.List<Zone> zones, java.util.List<Geofence> geofences, java.lang.Object metadata, java.time.OffsetDateTime createdAt, java.time.OffsetDateTime updatedAt, Double direction, java.util.List<String> geofenceIds, java.util.List<String> zoneIds, String globalTrackId, String deviceId, String tag) {
         this.id = id;
         this.track = track;
         this.timestamp = timestamp;
         this.frame = frame;
+        this.confidence = confidence;
         this.polygon = polygon;
         this.position = position;
         this.zones = zones;
@@ -116,6 +118,19 @@ public class Detection implements java.io.Serializable {
      */
     public void setFrame(Frame frame) {
         this.frame = frame;
+    }
+
+    /**
+     * The confidence score for the detection's existence, between `0` and `1`. This value is `null` if no score was recorded for the detection.
+     */
+    public Double getConfidence() {
+        return confidence;
+    }
+    /**
+     * The confidence score for the detection's existence, between `0` and `1`. This value is `null` if no score was recorded for the detection.
+     */
+    public void setConfidence(Double confidence) {
+        this.confidence = confidence;
     }
 
     /**
@@ -316,6 +331,7 @@ detection intersects.
             && Objects.equals(track, that.track)
             && Objects.equals(timestamp, that.timestamp)
             && Objects.equals(frame, that.frame)
+            && Objects.equals(confidence, that.confidence)
             && Objects.equals(polygon, that.polygon)
             && Objects.equals(position, that.position)
             && Objects.equals(zones, that.zones)
@@ -333,7 +349,7 @@ detection intersects.
 
     @Override
     public int hashCode() {
-        return Objects.hash(id, track, timestamp, frame, polygon, position, zones, geofences, metadata, createdAt, updatedAt, direction, geofenceIds, zoneIds, globalTrackId, deviceId, tag);
+        return Objects.hash(id, track, timestamp, frame, confidence, polygon, position, zones, geofences, metadata, createdAt, updatedAt, direction, geofenceIds, zoneIds, globalTrackId, deviceId, tag);
     }
 
 
@@ -347,6 +363,7 @@ detection intersects.
         private Track track;
         private java.time.OffsetDateTime timestamp;
         private Frame frame;
+        private Double confidence;
         private GeoJSONPolygon polygon;
         private GeoJSONPoint position;
         private java.util.List<Zone> zones;
@@ -393,6 +410,14 @@ detection intersects.
          */
         public Builder setFrame(Frame frame) {
             this.frame = frame;
+            return this;
+        }
+
+        /**
+         * The confidence score for the detection's existence, between `0` and `1`. This value is `null` if no score was recorded for the detection.
+         */
+        public Builder setConfidence(Double confidence) {
+            this.confidence = confidence;
             return this;
         }
 
@@ -510,7 +535,7 @@ detection intersects.
 
 
         public Detection build() {
-            return new Detection(id, track, timestamp, frame, polygon, position, zones, geofences, metadata, createdAt, updatedAt, direction, geofenceIds, zoneIds, globalTrackId, deviceId, tag);
+            return new Detection(id, track, timestamp, frame, confidence, polygon, position, zones, geofences, metadata, createdAt, updatedAt, direction, geofenceIds, zoneIds, globalTrackId, deviceId, tag);
         }
 
     }

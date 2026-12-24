@@ -9,13 +9,30 @@ public class Frame implements java.io.Serializable {
 
     private static final long serialVersionUID = 1L;
 
+    private String id;
     private int number;
 
     public Frame() {
     }
 
-    public Frame(int number) {
+    public Frame(String id, int number) {
+        this.id = id;
         this.number = number;
+    }
+
+    /**
+     * The global ID of the frame. Every detection captured in the same frame shares it. It may be
+`null` for detections stored before frame IDs were recorded, or created through the API.
+     */
+    public String getId() {
+        return id;
+    }
+    /**
+     * The global ID of the frame. Every detection captured in the same frame shares it. It may be
+`null` for detections stored before frame IDs were recorded, or created through the API.
+     */
+    public void setId(String id) {
+        this.id = id;
     }
 
     /**
@@ -40,12 +57,13 @@ public class Frame implements java.io.Serializable {
             return false;
         }
         final Frame that = (Frame) obj;
-        return Objects.equals(number, that.number);
+        return Objects.equals(id, that.id)
+            && Objects.equals(number, that.number);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(number);
+        return Objects.hash(id, number);
     }
 
 
@@ -55,9 +73,19 @@ public class Frame implements java.io.Serializable {
 
     public static class Builder {
 
+        private String id;
         private int number;
 
         public Builder() {
+        }
+
+        /**
+         * The global ID of the frame. Every detection captured in the same frame shares it. It may be
+`null` for detections stored before frame IDs were recorded, or created through the API.
+         */
+        public Builder setId(String id) {
+            this.id = id;
+            return this;
         }
 
         /**
@@ -70,7 +98,7 @@ public class Frame implements java.io.Serializable {
 
 
         public Frame build() {
-            return new Frame(number);
+            return new Frame(id, number);
         }
 
     }
