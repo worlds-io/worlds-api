@@ -61,6 +61,16 @@ enum HealthReasonCode @experimental(reason: "Site health is in development; the 
     TURNED_OFF
     """The component is down because the upstream component in `cause` is down."""
     CAUSED_BY_UPSTREAM
+    """
+    The edge or transcoder has not checked in within the staleness window, but a device behind it is
+    still recording.
+    """
+    NO_CHECK_IN_DEVICES_RECORDING
+    """
+    The device has not checked in within the staleness window. It has an address, but no transcoder is
+    assigned to it.
+    """
+    DEVICE_NO_TRANSCODER
     """The site has a down component, but not every enabled device is down."""
     SITE_COMPONENTS_DOWN
     """Every enabled device at the site is down."""

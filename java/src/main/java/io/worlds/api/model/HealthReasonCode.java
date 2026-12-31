@@ -22,6 +22,16 @@ public enum HealthReasonCode {
      */
     CAUSED_BY_UPSTREAM("CAUSED_BY_UPSTREAM"),
     /**
+     * The edge or transcoder has not checked in within the staleness window, but a device behind it is
+still recording.
+     */
+    NO_CHECK_IN_DEVICES_RECORDING("NO_CHECK_IN_DEVICES_RECORDING"),
+    /**
+     * The device has not checked in within the staleness window. It has an address, but no transcoder is
+assigned to it.
+     */
+    DEVICE_NO_TRANSCODER("DEVICE_NO_TRANSCODER"),
+    /**
      * The site has a down component, but not every enabled device is down.
      */
     SITE_COMPONENTS_DOWN("SITE_COMPONENTS_DOWN"),
@@ -34,11 +44,11 @@ public enum HealthReasonCode {
      */
     SITE_ALL_DEVICES_OFF("SITE_ALL_DEVICES_OFF"),
     /**
-     * Nothing at the site has reported yet.
+     * No enabled device at the site has reported yet.
      */
     SITE_NOTHING_REPORTED("SITE_NOTHING_REPORTED"),
     /**
-     * The site has no enabled devices and has never reported.
+     * The site has no devices, or has no enabled devices and has never reported.
      */
     SITE_NO_ENABLED_DEVICES("SITE_NO_ENABLED_DEVICES");
 
