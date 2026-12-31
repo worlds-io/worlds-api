@@ -71,6 +71,16 @@ enum HealthReasonCode @experimental(reason: "Site health is in development; the 
     assigned to it.
     """
     DEVICE_NO_TRANSCODER
+    """
+    The device has not checked in within the staleness window, and its transcoder's last attempt to connect to
+    it failed.
+    """
+    DEVICE_UNREACHABLE
+    """
+    The device has not checked in within the staleness window. It accepted its transcoder's last connection, but
+    no video is arriving.
+    """
+    DEVICE_NO_VIDEO
     """The site has a down component, but not every enabled device is down."""
     SITE_COMPONENTS_DOWN
     """Every enabled device at the site is down."""
